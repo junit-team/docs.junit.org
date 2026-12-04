@@ -16476,7 +16476,7 @@ declarations.</p>
 <h2 id="release-notes"><a class="anchor" href="#release-notes"></a>Release Notes</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>This document contains the change log for all JUnit releases since 5.14 GA.</p>
+<p>This document contains the change log for all JUnit releases since 6.0.0.</p>
 </div>
 <h3 id="release-notes:::v6.0.3" class="discrete 0 3">6.0.3</h3>
 <div class="paragraph">
@@ -17192,138 +17192,6 @@ For complete details consult the
 <a href="https://docs.junit.org/6.0.0/release-notes.html">6.0.0 Release Notes</a> online.</p>
 </li>
 </ul>
-</div>
-<h3 id="release-notes:::v5.14.3" class="discrete 14 3">5.14.3</h3>
-<div class="paragraph">
-<p><strong>Date of Release:</strong> February 15, 2026</p>
-</div>
-<div class="paragraph">
-<p><strong>Scope:</strong> Bug fixes and enhancements since 5.14.2</p>
-</div>
-<div class="paragraph">
-<p>For a complete list of all <em>closed</em> issues and pull requests for this release, consult the
-<a href="https://github.com/junit-team/junit-framework/milestone/117?closed=1">5.14.3</a> milestone page in the JUnit
-repository on GitHub.</p>
-</div>
-<h4 id="release-notes:::v5.14.3-junit-platform" class="discrete 14 3-junit-platform">JUnit Platform</h4>
-<div class="paragraph">
-<p>No changes.</p>
-</div>
-<h4 id="release-notes:::v5.14.3-junit-jupiter" class="discrete 14 3-junit-jupiter">JUnit Jupiter</h4>
-<h5 id="release-notes:::v5.14.3-junit-jupiter-bug-fixes" class="discrete 14 3-junit-jupiter-bug-fixes">Bug Fixes</h5>
-<div class="ulist">
-<ul>
-<li>
-<p><code>@EnabledOnJre</code> and <code>@DisabledOnJre</code> once again work reliably when used with <code>JRE.OTHER</code>
-in a test running on a Java runtime whose version is higher than the version of the last
-<code>JAVA_*</code> constant in the <code>JRE</code> enum.</p>
-</li>
-</ul>
-</div>
-<h4 id="release-notes:::v5.14.3-junit-vintage" class="discrete 14 3-junit-vintage">JUnit Vintage</h4>
-<div class="paragraph">
-<p>No changes.</p>
-</div>
-<h3 id="release-notes:::v5.14.2" class="discrete 14 2">5.14.2</h3>
-<div class="paragraph">
-<p><strong>Date of Release:</strong> January 6, 2026</p>
-</div>
-<div class="paragraph">
-<p><strong>Scope:</strong> Bug fixes and enhancements since 5.14.1</p>
-</div>
-<div class="paragraph">
-<p>For a complete list of all <em>closed</em> issues and pull requests for this release, consult the
-<a href="https://github.com/junit-team/junit-framework/milestone/115?closed=1">5.14.2</a> milestone page in the JUnit
-repository on GitHub.</p>
-</div>
-<h4 id="release-notes:::v5.14.2-junit-platform" class="discrete 14 2-junit-platform">JUnit Platform</h4>
-<h5 id="release-notes:::v5.14.2-junit-platform-bug-fixes" class="discrete 14 2-junit-platform-bug-fixes">Bug Fixes</h5>
-<div class="ulist">
-<ul>
-<li>
-<p>Make <code>ConsoleLauncher</code> compatible with JDK 26 by avoiding final field mutations.</p>
-</li>
-</ul>
-</div>
-<h4 id="release-notes:::v5.14.2-junit-jupiter" class="discrete 14 2-junit-jupiter">JUnit Jupiter</h4>
-<h5 id="release-notes:::v5.14.2-junit-jupiter-bug-fixes" class="discrete 14 2-junit-jupiter-bug-fixes">Bug Fixes</h5>
-<div class="ulist">
-<ul>
-<li>
-<p>Allow using <code>@ResourceLock</code> on classes annotated with <code>@ClassTemplate</code> (or
-<code>@ParameterizedClass</code>).</p>
-</li>
-</ul>
-</div>
-<h4 id="release-notes:::v5.14.2-junit-vintage" class="discrete 14 2-junit-vintage">JUnit Vintage</h4>
-<div class="paragraph">
-<p>No changes.</p>
-</div>
-<h3 id="release-notes:::v5.14.1" class="discrete 14 1">5.14.1</h3>
-<div class="paragraph">
-<p><strong>Date of Release:</strong> October 31, 2025</p>
-</div>
-<div class="paragraph">
-<p><strong>Scope:</strong> Bug fixes and enhancements since 5.14.0</p>
-</div>
-<div class="paragraph">
-<p>For a complete list of all <em>closed</em> issues and pull requests for this release, consult the
-<a href="https://github.com/junit-team/junit-framework/milestone/111?closed=1">5.14.1</a> milestone page in the JUnit
-repository on GitHub.</p>
-</div>
-<h4 id="release-notes:::v5.14.1-junit-platform" class="discrete 14 1-junit-platform">JUnit Platform</h4>
-<div class="paragraph">
-<p>No changes.</p>
-</div>
-<h4 id="release-notes:::v5.14.1-junit-jupiter" class="discrete 14 1-junit-jupiter">JUnit Jupiter</h4>
-<h5 id="release-notes:::v5.14.1-junit-jupiter-bug-fixes" class="discrete 14 1-junit-jupiter-bug-fixes">Bug Fixes</h5>
-<div class="ulist">
-<ul>
-<li>
-<p>Fix support for test methods with the same signature as a package-private methods
-declared in super classes in different packages.</p>
-</li>
-</ul>
-</div>
-<h5 id="release-notes:::v5.14.1-junit-jupiter-new-features-and-improvements" class="discrete 14 1-junit-jupiter-new-features-and-improvements">New Features and Improvements</h5>
-<div class="ulist">
-<ul>
-<li>
-<p>Improve error message when using <code>@ParameterizedClass</code> with field injection and not
-providing enough arguments.</p>
-</li>
-</ul>
-</div>
-<h4 id="release-notes:::v5.14.1-junit-vintage" class="discrete 14 1-junit-vintage">JUnit Vintage</h4>
-<div class="paragraph">
-<p>No changes.</p>
-</div>
-<h3 id="release-notes:::v5.14.0" class="discrete 14 0">5.14.0</h3>
-<div class="paragraph">
-<p><strong>Date of Release:</strong> September 30, 2025</p>
-</div>
-<div class="paragraph">
-<p><strong>Scope:</strong></p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p>Bug fixes and enhancements since 5.13.x</p>
-</li>
-<li>
-<p>Deprecations along with new APIs to ease migration to JUnit 6</p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p>For a complete list of all <em>closed</em> issues and pull requests for this release, consult the
-<a href="https://github.com/junit-team/junit-framework/milestone/108?closed=1">5.14.0-RC1</a> and
-<a href="https://github.com/junit-team/junit-framework/milestone/109?closed=1">5.14.0</a> milestone pages in the JUnit
-repository on GitHub.</p>
-</div>
-<div class="paragraph">
-<p>For complete details consult the
-<a href="https://docs.junit.org/5.14.0/release-notes/">5.14.0 Release Notes</a> online.</p>
 </div>
 </div>
 </div>
