@@ -423,7 +423,16 @@ repository on GitHub.</p>
 <div class="ulist">
 <ul>
 <li>
-<p>❓</p>
+<p>The <code>--scan-classpath</code> option of the <code>ConsoleLauncher</code> now scans classpath root
+directories in the order in which they are listed on the classpath.</p>
+</li>
+<li>
+<p>The <code>&lt;testcase&gt;</code> elements in legacy XML reports are now written in the order of the
+test plan.</p>
+</li>
+<li>
+<p>The <code>Set</code> returned by <code>ConfigurationParameters.keySet()</code> for the configuration
+parameters supplied by the <code>Launcher</code> is now unmodifiable.</p>
 </li>
 </ul>
 </div>
@@ -460,7 +469,8 @@ repository on GitHub.</p>
 <div class="ulist">
 <ul>
 <li>
-<p>❓</p>
+<p>The <code>Set</code> returned by <code>getExclusiveResources()</code> of Jupiter&#8217;s test descriptors is now
+unmodifiable.</p>
 </li>
 </ul>
 </div>
