@@ -99,10 +99,13 @@ implicitly default to <a href="TestInstance.Lifecycle.html#PER_METHOD"><code>PER
 that an explicit lifecycle mode is <em>inherited</em> within a test class
 hierarchy. In addition, the <em>default</em> lifecycle mode may be overridden
 via the <a href="TestInstance.Lifecycle.html#DEFAULT_LIFECYCLE_PROPERTY_NAME">"junit.jupiter.testinstance.lifecycle.default"</a> <em>configuration
-parameter</em> which can be supplied via the <code>Launcher</code> API, build tools
-(e.g., Gradle and Maven), a JVM system property, or the JUnit Platform
-configuration file (i.e., a file named <code>junit-platform.properties</code> in
-the root of the class path). Consult the User Guide for further information.
+parameter</em> (or via
+<a href="TestInstance.Lifecycle.html#DEFAULT_CLASS_TEMPLATE_LIFECYCLE_PROPERTY_NAME">"junit.jupiter.testinstance.lifecycle.classtemplate.default"</a> for
+<a href="ClassTemplate.html" title="annotation interface in org.junit.jupiter.api"><code>@ClassTemplate</code></a> classes) which can be supplied via the
+<code>Launcher</code> API, build tools (e.g., Gradle and Maven), a JVM system
+property, or the JUnit Platform configuration file (i.e., a file named
+<code>junit-platform.properties</code> in the root of the class path). Consult the
+User Guide for further information.
 
 <h2 id="use-cases-heading">Use Cases</h2>
 <p>Setting the test instance lifecycle mode to <a href="TestInstance.Lifecycle.html#PER_CLASS"><code>PER_CLASS</code></a> enables the following features.
@@ -126,7 +129,16 @@ of <code>@TestInstance</code>.
 <h2 id="parallel-execution-heading">Parallel Execution</h2>
 <p>Using the <a href="TestInstance.Lifecycle.html#PER_CLASS"><code>PER_CLASS</code></a> lifecycle mode disables
 parallel execution unless the test class or test method is annotated with
-<a href="parallel/Execution.html" title="annotation interface in org.junit.jupiter.api.parallel"><code>@Execution(CONCURRENT)</code></a>.</div>
+<a href="parallel/Execution.html" title="annotation interface in org.junit.jupiter.api.parallel"><code>@Execution(CONCURRENT)</code></a>.
+
+<p>Using the <a href="TestInstance.Lifecycle.html#PER_CLASS_INVOCATION"><code>PER_CLASS_INVOCATION</code></a>
+lifecycle mode on a <a href="ClassTemplate.html" title="annotation interface in org.junit.jupiter.api"><code>@ClassTemplate</code></a> allows different
+invocations of the class template to run concurrently while disabling
+parallel execution within each invocation unless the test class or test
+method is annotated with <a href="parallel/Execution.html" title="annotation interface in org.junit.jupiter.api.parallel"><code>@Execution(CONCURRENT)</code></a>.
+Note that a <a href="MethodOrderer.html" title="interface in org.junit.jupiter.api"><code>MethodOrderer</code></a> whose
+<a href="MethodOrderer.html#getDefaultExecutionMode()">default execution mode</a>
+is <code>SAME_THREAD</code> also causes the invocations to run sequentially.</div>
 <dl class="notes">
 <dt>Since:</dt>
 <dd>5.0</dd>

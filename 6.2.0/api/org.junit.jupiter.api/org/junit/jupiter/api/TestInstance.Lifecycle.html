@@ -69,12 +69,14 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#PER_CLASS" tabindex="0">PER_CLASS</a></li>
 <li><a href="#PER_METHOD" tabindex="0">PER_METHOD</a></li>
+<li><a href="#PER_CLASS_INVOCATION" tabindex="0">PER_CLASS_INVOCATION</a></li>
 </ol>
 </li>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
 <li><a href="#DEFAULT_LIFECYCLE_PATTERN_DEFAULT" tabindex="0">DEFAULT_LIFECYCLE_PATTERN_DEFAULT</a></li>
 <li><a href="#DEFAULT_LIFECYCLE_PROPERTY_NAME" tabindex="0">DEFAULT_LIFECYCLE_PROPERTY_NAME</a></li>
+<li><a href="#DEFAULT_CLASS_TEMPLATE_LIFECYCLE_PROPERTY_NAME" tabindex="0">DEFAULT_CLASS_TEMPLATE_LIFECYCLE_PROPERTY_NAME</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -117,6 +119,7 @@ loadScripts(document, 'script');</script>
 <ul class="tag-list">
 <li><a href="#PER_METHOD"><code>PER_METHOD</code></a></li>
 <li><a href="#PER_CLASS"><code>PER_CLASS</code></a></li>
+<li><a href="#PER_CLASS_INVOCATION"><code>PER_CLASS_INVOCATION</code></a></li>
 </ul>
 </dd>
 </dl>
@@ -146,8 +149,13 @@ loadScripts(document, 'script');</script>
 <div class="block">When using this mode, a new test instance will be created once per
 test class or class template.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="#PER_METHOD" class="member-name-link">PER_METHOD</a></code></div>
+<div class="col-first odd-row-color"><code><a href="#PER_CLASS_INVOCATION" class="member-name-link">PER_CLASS_INVOCATION</a></code></div>
 <div class="col-last odd-row-color">
+<div class="block">When using this mode, a new test instance will be created once per
+invocation of a <a href="ClassTemplate.html" title="annotation interface in org.junit.jupiter.api"><code>@ClassTemplate</code></a>.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="#PER_METHOD" class="member-name-link">PER_METHOD</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">When using this mode, a new test instance will be created for each
 test method, test factory method, or test template method.</div>
 </div>
@@ -164,13 +172,19 @@ test method, test factory method, or test template method.</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#DEFAULT_LIFECYCLE_PATTERN_DEFAULT" class="member-name-link">DEFAULT_LIFECYCLE_PATTERN_DEFAULT</a></code></div>
+<div class="col-second even-row-color"><code><a href="#DEFAULT_CLASS_TEMPLATE_LIFECYCLE_PROPERTY_NAME" class="member-name-link">DEFAULT_CLASS_TEMPLATE_LIFECYCLE_PROPERTY_NAME</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Default value for <a href="#DEFAULT_LIFECYCLE_PROPERTY_NAME">"junit.jupiter.testinstance.lifecycle.default"</a> is "per_method".</div>
+<div class="block">Property name used to set the default test instance lifecycle mode for
+<a href="ClassTemplate.html" title="annotation interface in org.junit.jupiter.api"><code>@ClassTemplate</code></a> classes: "junit.jupiter.testinstance.lifecycle.classtemplate.default"</div>
 </div>
 <div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#DEFAULT_LIFECYCLE_PROPERTY_NAME" class="member-name-link">DEFAULT_LIFECYCLE_PROPERTY_NAME</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#DEFAULT_LIFECYCLE_PATTERN_DEFAULT" class="member-name-link">DEFAULT_LIFECYCLE_PATTERN_DEFAULT</a></code></div>
 <div class="col-last odd-row-color">
+<div class="block">Default value for <a href="#DEFAULT_LIFECYCLE_PROPERTY_NAME">"junit.jupiter.testinstance.lifecycle.default"</a> is "per_method".</div>
+</div>
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#DEFAULT_LIFECYCLE_PROPERTY_NAME" class="member-name-link">DEFAULT_LIFECYCLE_PROPERTY_NAME</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Property name used to set the default test instance lifecycle mode:
 "junit.jupiter.testinstance.lifecycle.default"</div>
 </div>
@@ -236,6 +250,7 @@ enclosing <a href="ClassTemplate.html" title="annotation interface in org.junit.
 <dd>
 <ul class="tag-list">
 <li><a href="#PER_METHOD"><code>PER_METHOD</code></a></li>
+<li><a href="#PER_CLASS_INVOCATION"><code>PER_CLASS_INVOCATION</code></a></li>
 </ul>
 </dd>
 </dl>
@@ -257,6 +272,35 @@ through 4.</div>
 <dd>
 <ul class="tag-list">
 <li><a href="#PER_CLASS"><code>PER_CLASS</code></a></li>
+<li><a href="#PER_CLASS_INVOCATION"><code>PER_CLASS_INVOCATION</code></a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="PER_CLASS_INVOCATION">
+<h3>PER_CLASS_INVOCATION</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/1.1.2/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/1.1.2/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/1.1.2/api/org/apiguardian/api/API.Status.html#EXPERIMENTAL" title="class or interface in org.apiguardian.api" class="external-link">EXPERIMENTAL</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/1.1.2/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="6.2")
+</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="TestInstance.Lifecycle.html" title="enum class in org.junit.jupiter.api">TestInstance.Lifecycle</a></span>&nbsp;<span class="element-name">PER_CLASS_INVOCATION</span></div>
+<div class="block">When using this mode, a new test instance will be created once per
+invocation of a <a href="ClassTemplate.html" title="annotation interface in org.junit.jupiter.api"><code>@ClassTemplate</code></a>.
+
+<p>This mode is only allowed on <a href="ClassTemplate.html" title="annotation interface in org.junit.jupiter.api"><code>@ClassTemplate</code></a>
+classes. Using it on a test class that is not annotated with
+<code>@ClassTemplate</code> results in a discovery error.</div>
+<dl class="notes">
+<dt>Since:</dt>
+<dd>6.2</dd>
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="#PER_CLASS"><code>PER_CLASS</code></a></li>
+<li><a href="#PER_METHOD"><code>PER_METHOD</code></a></li>
+<li><a href="ClassTemplate.html" title="annotation interface in org.junit.jupiter.api"><code>ClassTemplate</code></a></li>
 </ul>
 </dd>
 </dl>
@@ -304,8 +348,11 @@ through 4.</div>
 
 <h4 id="supported-values-heading">Supported Values</h4>
 
-<p>Supported values include names of enum constants defined in
-<a href="TestInstance.Lifecycle.html" title="enum class in org.junit.jupiter.api"><code>TestInstance.Lifecycle</code></a>, ignoring case.
+<p>Supported values include <a href="#PER_CLASS"><code>PER_CLASS</code></a> and
+<a href="#PER_METHOD"><code>PER_METHOD</code></a>, ignoring case.
+<a href="#PER_CLASS_INVOCATION"><code>PER_CLASS_INVOCATION</code></a> is not supported
+for this property; use
+<a href="#DEFAULT_CLASS_TEMPLATE_LIFECYCLE_PROPERTY_NAME"><code>DEFAULT_CLASS_TEMPLATE_LIFECYCLE_PROPERTY_NAME</code></a> instead.
 
 <p>If not specified, the default is <a href="#DEFAULT_LIFECYCLE_PATTERN_DEFAULT">"per_method"</a> which corresponds to
 <code>@TestInstance(Lifecycle.PER_METHOD)</code>.</div>
@@ -314,9 +361,42 @@ through 4.</div>
 <dd>5.0</dd>
 <dt>See Also:</dt>
 <dd>
-<ul class="tag-list">
+<ul class="tag-list-long">
 <li><a href="TestInstance.html" title="annotation interface in org.junit.jupiter.api"><code>TestInstance</code></a></li>
+<li><a href="#DEFAULT_CLASS_TEMPLATE_LIFECYCLE_PROPERTY_NAME"><code>DEFAULT_CLASS_TEMPLATE_LIFECYCLE_PROPERTY_NAME</code></a></li>
 <li><a href="../../../../../constant-values.html#org.junit.jupiter.api.TestInstance.Lifecycle.DEFAULT_LIFECYCLE_PROPERTY_NAME">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="DEFAULT_CLASS_TEMPLATE_LIFECYCLE_PROPERTY_NAME">
+<h3>DEFAULT_CLASS_TEMPLATE_LIFECYCLE_PROPERTY_NAME</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/1.1.2/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/1.1.2/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/1.1.2/api/org/apiguardian/api/API.Status.html#EXPERIMENTAL" title="class or interface in org.apiguardian.api" class="external-link">EXPERIMENTAL</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/1.1.2/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="6.2")
+</span><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">DEFAULT_CLASS_TEMPLATE_LIFECYCLE_PROPERTY_NAME</span></div>
+<div class="block">Property name used to set the default test instance lifecycle mode for
+<a href="ClassTemplate.html" title="annotation interface in org.junit.jupiter.api"><code>@ClassTemplate</code></a> classes: "junit.jupiter.testinstance.lifecycle.classtemplate.default"
+
+<h4 id="supported-values-heading1">Supported Values</h4>
+
+<p>Supported values include names of enum constants defined in
+<a href="TestInstance.Lifecycle.html" title="enum class in org.junit.jupiter.api"><code>TestInstance.Lifecycle</code></a>, ignoring case.
+
+<p>If not specified, it will be resolved into the same value as
+<a href="#DEFAULT_LIFECYCLE_PROPERTY_NAME"><code>DEFAULT_LIFECYCLE_PROPERTY_NAME</code></a>.</div>
+<dl class="notes">
+<dt>Since:</dt>
+<dd>6.2</dd>
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list-long">
+<li><a href="TestInstance.html" title="annotation interface in org.junit.jupiter.api"><code>TestInstance</code></a></li>
+<li><a href="#DEFAULT_LIFECYCLE_PROPERTY_NAME"><code>DEFAULT_LIFECYCLE_PROPERTY_NAME</code></a></li>
+<li><a href="../../../../../constant-values.html#org.junit.jupiter.api.TestInstance.Lifecycle.DEFAULT_CLASS_TEMPLATE_LIFECYCLE_PROPERTY_NAME">Constant Field Values</a></li>
 </ul>
 </dd>
 </dl>

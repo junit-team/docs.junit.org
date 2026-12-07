@@ -132,7 +132,12 @@ is configured with
 <a href="TestInstance.Lifecycle.html#PER_METHOD"><code>@TestInstance(Lifecycle.PER_METHOD)</code></a>
 semantics, a non-static <code>@AutoClose</code> field will be closed after the
 execution of each test method, test factory method, or test template method.
-However, if the test class is configured with
+If a <a href="ClassTemplate.html" title="annotation interface in org.junit.jupiter.api"><code>@ClassTemplate</code></a> is configured with
+<a href="TestInstance.Lifecycle.html#PER_CLASS_INVOCATION"><code>@TestInstance(Lifecycle.PER_CLASS_INVOCATION)</code></a> semantics, a non-static
+<code>@AutoClose</code> field will be closed after the execution of each class
+template invocation (before <code>@AfterAll</code> methods and <code>static</code>
+<code>@AutoClose</code> fields are closed). Finally, if the test class is
+configured with
 <a href="TestInstance.Lifecycle.html#PER_CLASS"><code>@TestInstance(Lifecycle.PER_CLASS)</code></a>
 semantics, a non-static <code>@AutoClose</code> field will not be closed until the
 current test class instance is no longer needed, which means after

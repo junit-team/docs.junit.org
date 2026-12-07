@@ -609,10 +609,11 @@ will be used.</p>
 <i class="fa icon-warning" title="Warning"></i>
 </td>
 <td class="content">
-Constructor injection can only be used with the (default) <code>PER_METHOD</code>
+Constructor injection can only be used with the <code>PER_METHOD</code> (default) or
+<code>PER_CLASS_INVOCATION</code>
 <a href="test-instance-lifecycle.html" class="xref page">test instance lifecycle</a> mode. Please use
-<a href="#consuming-arguments-field-injection">field injection</a>
-with the <code>PER_CLASS</code> mode instead.
+<a href="#consuming-arguments-field-injection">field injection</a> with the <code>PER_CLASS</code> mode
+instead.
 </td>
 </tr>
 </table>
@@ -1425,7 +1426,9 @@ or external classes.</p>
 <div class="paragraph">
 <p>Factory methods within the test class must be <code>static</code> unless the test class is annotated
 with <code>@TestInstance(Lifecycle.PER_CLASS)</code>; whereas, factory methods in external classes
-must always be <code>static</code>.</p>
+must always be <code>static</code>. With <code>@TestInstance(Lifecycle.PER_CLASS_INVOCATION)</code>, factory
+methods within the test class may also be non-static when used by a <code>@ParameterizedTest</code>
+method, but not when they supply the arguments of the <code>@ParameterizedClass</code> itself.</p>
 </div>
 <div class="paragraph">
 <p>Each factory method must generate a <em>stream</em> of <em>arguments</em>, and each set of arguments
@@ -1885,7 +1888,9 @@ classes.</p>
 <div class="paragraph">
 <p>Fields within the test class must be <code>static</code> unless the test class is annotated with
 <code>@TestInstance(Lifecycle.PER_CLASS)</code>; whereas, fields in external classes must always be
-<code>static</code>.</p>
+<code>static</code>. With <code>@TestInstance(Lifecycle.PER_CLASS_INVOCATION)</code>, fields within the test
+class may also be non-static when used by a <code>@ParameterizedTest</code> method, but not when
+they supply the arguments of the <code>@ParameterizedClass</code> itself.</p>
 </div>
 <div class="paragraph">
 <p>Each field must be able to supply a <em>stream</em> of arguments, and each set of "arguments"
@@ -4552,7 +4557,8 @@ are not resolved for regular lifecycle methods (for example, <code>@BeforeEach</
 <code><a href="../api/org.junit.jupiter.params/org/junit/jupiter/params/BeforeParameterizedClassInvocation.html" class="xref attachment">@BeforeParameterizedClassInvocation</a></code> and <code><a href="../api/org.junit.jupiter.params/org/junit/jupiter/params/AfterParameterizedClassInvocation.html" class="xref attachment">@AfterParameterizedClassInvocation</a></code> lifecycle
 methods that are called once before/after each invocation of the parameterized class.
 These methods must be <code>static</code> unless the parameterized class is configured to use
-<code>@TestInstance(Lifecycle.PER_CLASS)</code> (see <a href="test-instance-lifecycle.html" class="xref page">Test Instance Lifecycle</a>).</p>
+<code>@TestInstance(Lifecycle.PER_CLASS)</code> or <code>@TestInstance(Lifecycle.PER_CLASS_INVOCATION)</code>
+(see <a href="test-instance-lifecycle.html" class="xref page">Test Instance Lifecycle</a>).</p>
 </div>
 <div class="paragraph">
 <p>These lifecycle methods may optionally declare parameters that are resolved depending on

@@ -119,12 +119,8 @@ used into the annotated field). Thus, if such an <em>instance</em> extension
 implements class-level or instance-level extension APIs such as
 <a href="BeforeAllCallback.html" title="interface in org.junit.jupiter.api.extension"><code>BeforeAllCallback</code></a>, <a href="AfterAllCallback.html" title="interface in org.junit.jupiter.api.extension"><code>AfterAllCallback</code></a>,
 <a href="TestInstanceFactory.html" title="interface in org.junit.jupiter.api.extension"><code>TestInstanceFactory</code></a>, or <a href="TestInstancePostProcessor.html" title="interface in org.junit.jupiter.api.extension"><code>TestInstancePostProcessor</code></a> those APIs
-will not be honored. By default, an instance extension will be registered
-<em>after</em> extensions that are registered at the method level via
-<code>@ExtendWith</code>; however, if the test class is configured with
-<a href="../TestInstance.Lifecycle.html" title="enum class in org.junit.jupiter.api"><code>@TestInstance(Lifecycle.PER_CLASS)</code></a>
-semantics, an instance extension will be registered <em>before</em> extensions
-that are registered at the method level via <code>@ExtendWith</code>.
+will not be honored. Instance extensions will be registered <em>before</em>
+extensions that are registered at the method level via <code>@ExtendWith</code>.
 
 <h2 id="inheritance-heading">Inheritance</h2>
 

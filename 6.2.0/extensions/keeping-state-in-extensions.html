@@ -768,6 +768,13 @@ method&#8201;&#8212;&#8201;<em>after</em> <code><a href="../api/org.junit.jupite
 invoked but <em>before</em> <code><a href="../api/org.junit.jupiter.api/org/junit/jupiter/api/extension/BeforeEachCallback.html" class="xref attachment">BeforeEachCallback</a></code> extensions and <code>@BeforeEach</code> methods.</p>
 </li>
 <li>
+<p>With the <code>PER_CLASS_INVOCATION</code> lifecycle on a <code><a href="../api/org.junit.jupiter.api/org/junit/jupiter/api/ClassTemplate.html" class="xref attachment">@ClassTemplate</a></code>, a new test instance is
+created once per invocation of the class template&#8201;&#8212;&#8201;<em>after</em> <code>BeforeAllCallback</code>
+extensions and <code>@BeforeAll</code> methods have been invoked, but <em>before</em> the
+<code><a href="../api/org.junit.jupiter.api/org/junit/jupiter/api/extension/BeforeClassTemplateInvocationCallback.html" class="xref attachment">BeforeClassTemplateInvocationCallback</a></code> extensions and invocation lifecycle methods of
+that invocation are invoked.</p>
+</li>
+<li>
 <p>With the <code>PER_CLASS</code> lifecycle, the test instance is created only once per test class&#8201;&#8212;&#8201;<em>before</em> the <code>BeforeAllCallback</code> extensions and <code>@BeforeAll</code> methods of that class
 are invoked, so that non-static <code>@BeforeAll</code> methods can be invoked on it.</p>
 </li>
@@ -779,7 +786,9 @@ are invoked, so that non-static <code>@BeforeAll</code> methods can be invoked o
 does not exist yet when constructor parameters are resolved. Instead, both <code>beforeAll()</code>
 and <code>resolveParameter()</code> should obtain the value via a shared helper method that creates
 and initializes it lazily using <code>Store.computeIfAbsent(&#8230;&#8203;)</code>. Whichever of them is
-invoked first then creates the value, and the other one reuses it.</p>
+invoked first then creates the value, and the other one reuses it. Similarly, with the
+<code>PER_CLASS_INVOCATION</code> lifecycle, a <code>ParameterResolver</code> should not rely on a value that
+a <code>BeforeClassTemplateInvocationCallback</code> puts into the <code>Store</code>.</p>
 </div>
 <div id="tabs-5" class="openblock tabs is-sync is-loading">
 <div class="title">Lazily creating a resource shared by <code><em>beforeAll()</em></code> and <code><em>resolveParameter()</em></code></div>

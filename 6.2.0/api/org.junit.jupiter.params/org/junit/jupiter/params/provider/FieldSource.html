@@ -178,7 +178,10 @@ test methods and their corresponding <code>@FieldSource</code> fields.
 <p>Fields within the test class must be <code>static</code> unless the
 <a href="../../../../../../org.junit.jupiter.api/org/junit/jupiter/api/TestInstance.Lifecycle.html#PER_CLASS"><code>PER_CLASS</code></a>
 test instance lifecycle mode is used; whereas, fields in external classes must
-always be <code>static</code>.
+always be <code>static</code>. With
+<a href="../../../../../../org.junit.jupiter.api/org/junit/jupiter/api/TestInstance.Lifecycle.html#PER_CLASS_INVOCATION"><code>PER_CLASS_INVOCATION</code></a>, fields within the test class may also be non-static
+when used by a <code>@ParameterizedTest</code> method, but not when they supply
+the arguments of a <code>@ParameterizedClass</code> itself.
 
 <p>This behavior and the above examples also apply to parameters of a
 <a href="../ParameterizedClass.html" title="annotation interface in org.junit.jupiter.params"><code>@ParameterizedClass</code></a>,

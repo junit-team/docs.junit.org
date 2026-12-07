@@ -103,8 +103,9 @@ that are injected into the instance's constructor.
 
 <p>Extensions that implement <code>TestInstancePreConstructCallback</code> must be
 registered at the class level if the test class is configured with
-<a href="../TestInstance.Lifecycle.html" title="enum class in org.junit.jupiter.api"><code>@TestInstance(Lifecycle.PER_CLASS)</code></a> semantics. If the test
-class is configured with
+<a href="../TestInstance.Lifecycle.html" title="enum class in org.junit.jupiter.api"><code>@TestInstance(Lifecycle.PER_CLASS)</code></a> or
+<a href="../TestInstance.Lifecycle.html" title="enum class in org.junit.jupiter.api"><code>@TestInstance(Lifecycle.PER_CLASS_INVOCATION)</code></a> semantics. If
+the test class is configured with
 <a href="../TestInstance.Lifecycle.html" title="enum class in org.junit.jupiter.api"><code>@TestInstance(Lifecycle.PER_METHOD)</code></a> semantics,
 <code>TestInstancePreConstructCallback</code> extensions may be registered at the
 class level or at the method level. In the latter case, the extension will
@@ -196,7 +197,9 @@ for further details.</div>
 class that's about to be constructed. Extensions may override
 <a href="TestInstantiationAwareExtension.html#getTestInstantiationExtensionContextScope(org.junit.jupiter.api.extension.ExtensionContext)"><code>TestInstantiationAwareExtension.getTestInstantiationExtensionContextScope(ExtensionContext)</code></a> to return
 <a href="TestInstantiationAwareExtension.ExtensionContextScope.html#TEST_METHOD"><code>TEST_METHOD</code></a> in order to change
-the scope of the <code>ExtensionContext</code> to the test method, unless the
+the scope of the <code>ExtensionContext</code> to the test method (or to the
+<a href="../ClassTemplate.html" title="annotation interface in org.junit.jupiter.api"><code>@ClassTemplate</code></a> invocation if
+the <a href="../TestInstance.Lifecycle.html#PER_CLASS_INVOCATION"><code>PER_CLASS_INVOCATION</code></a> lifecycle is used), unless the
 <a href="../TestInstance.Lifecycle.html#PER_CLASS"><code>PER_CLASS</code></a> lifecycle is used.
 Changing the scope makes test-specific data available to the
 implementation of this method and allows keeping state on the test level

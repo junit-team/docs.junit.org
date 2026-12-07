@@ -101,7 +101,9 @@ regular, non-parameterized test class has no effect and will be ignored.
 <p><code>@BeforeParameterizedClassInvocation</code> methods must have a
 <code>void</code> return type, must not be private, and must be <code>static</code>
 unless the test class is annotated with
-<a href="../../../../../org.junit.jupiter.api/org/junit/jupiter/api/TestInstance.html" title="annotation interface in org.junit.jupiter.api"><code>@TestInstance(Lifecycle.PER_CLASS)</code></a>.
+<a href="../../../../../org.junit.jupiter.api/org/junit/jupiter/api/TestInstance.html" title="annotation interface in org.junit.jupiter.api"><code>@TestInstance(Lifecycle.PER_CLASS)</code></a>
+or
+<a href="../../../../../org.junit.jupiter.api/org/junit/jupiter/api/TestInstance.html" title="annotation interface in org.junit.jupiter.api"><code>@TestInstance(Lifecycle.PER_CLASS_INVOCATION)</code></a>.
 
 <h2 id="method-arguments-heading">Method Arguments</h2>
 

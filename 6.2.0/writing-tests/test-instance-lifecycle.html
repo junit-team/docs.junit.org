@@ -414,6 +414,27 @@ easier to implement non-static <code>@BeforeAll</code> and <code>@AfterAll</code
 <code>@MethodSource</code> factory methods by switching to the "per-class" test instance lifecycle
 mode.</p>
 </div>
+<div class="paragraph">
+<p>For <a href="class-templates.html" class="xref page">class templates</a> (such as
+<a href="parameterized-classes-and-tests.html" class="xref page"><code>@ParameterizedClass</code></a>), you can
+also use <code>@TestInstance(Lifecycle.PER_CLASS_INVOCATION)</code> to create a new test instance
+once per invocation of the class template rather than sharing a single instance across
+all invocations. This mode is only allowed on <code>@ClassTemplate</code> classes; using it on a
+non-<code>@ClassTemplate</code> test class results in a discovery error. With
+<code>PER_CLASS_INVOCATION</code>, <code>@BeforeAll</code> and <code>@AfterAll</code> methods must be <code>static</code>,
+<code>@BeforeParameterizedClassInvocation</code> and <code>@AfterParameterizedClassInvocation</code> methods
+may be non-static, constructor injection is supported for <code>@ParameterizedClass</code>, and
+separate invocations of the class template may execute concurrently while keeping test
+methods within each invocation on the same thread by default. Since arguments are
+resolved before any invocation exists, <code>@MethodSource</code> factory methods and <code>@FieldSource</code>
+fields that supply arguments to the <code>@ParameterizedClass</code> itself must be <code>static</code>.</p>
+</div>
+<div class="paragraph">
+<p>Note that configuring a <code>MethodOrderer</code> whose default execution mode is <code>SAME_THREAD</code>
+(which applies to all built-in orderers) also causes the invocations of the class
+template to be executed sequentially unless the class is annotated with
+<code>@Execution(CONCURRENT)</code>.</p>
+</div>
 </div>
 </div>
 <div class="sect1">
@@ -424,11 +445,15 @@ mode.</p>
 will use a <em>default</em> lifecycle mode. The standard <em>default</em> mode is <code>PER_METHOD</code>;
 however, it is possible to change the <em>default</em> for the execution of an entire test plan.
 To change the default test instance lifecycle mode, set the
-<code>junit.jupiter.testinstance.lifecycle.default</code> <em>configuration parameter</em> to the name of
-an enum constant defined in <code>TestInstance.Lifecycle</code>, ignoring case. This can be supplied
-as a JVM system property, as a <em>configuration parameter</em> in the
-<code>LauncherDiscoveryRequest</code> that is passed to the <code>Launcher</code>, or via the JUnit Platform
-configuration file (see <a href="../running-tests/configuration-parameters.html" class="xref page">Configuration Parameters</a> for details).</p>
+<code>junit.jupiter.testinstance.lifecycle.default</code> <em>configuration parameter</em> to <code>PER_CLASS</code> or
+<code>PER_METHOD</code>, ignoring case. To override the default lifecycle mode specifically for
+<code>@ClassTemplate</code> classes (including <code>PER_CLASS_INVOCATION</code>), you can also set the
+<code>junit.jupiter.testinstance.lifecycle.classtemplate.default</code> <em>configuration parameter</em>,
+which takes precedence over <code>junit.jupiter.testinstance.lifecycle.default</code> for class
+templates and does not affect regular test classes. Both can be supplied as a JVM system
+property, as a <em>configuration parameter</em> in the <code>LauncherDiscoveryRequest</code> that is passed
+to the <code>Launcher</code>, or via the JUnit Platform configuration file (see
+<a href="../running-tests/configuration-parameters.html" class="xref page">Configuration Parameters</a> for details).</p>
 </div>
 <div class="paragraph">
 <p>For example, to set the default test instance lifecycle mode to <code>Lifecycle.PER_CLASS</code>,

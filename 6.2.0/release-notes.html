@@ -491,6 +491,15 @@ test source <code>URI</code> for a <code>@TestTemplate</code> invocation.</p>
 <p>Update error message to explain why <code>@EnabledForJreRange(min = JRE.JAVA_17)</code> has no
 effect and why <code>@DisabledForJreRange(min = JRE.JAVA_17)</code> is always disabled.</p>
 </li>
+<li>
+<p>New <code>TestInstance.Lifecycle.PER_CLASS_INVOCATION</code> mode for creating one test instance
+per <code>@ClassTemplate</code> invocation, along with the
+<code>junit.jupiter.testinstance.lifecycle.classtemplate.default</code> configuration parameter.
+The new mode is only supported for class templates such as <code>@ParameterizedClass</code>; using
+it on other test classes or via the <code>junit.jupiter.testinstance.lifecycle.default</code>
+configuration parameter is reported as an error. Extension authors should note that
+<code>ExtensionContext.getTestInstanceLifecycle()</code> may now return the new constant.</p>
+</li>
 </ul>
 </div>
 </div>

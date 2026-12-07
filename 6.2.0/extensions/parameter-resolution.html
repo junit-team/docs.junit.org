@@ -443,9 +443,11 @@ those provided in <code>java.lang.reflect.Parameter</code> in order to avoid thi
 <div class="paragraph">
 <p>You may override the <code>getTestInstantiationExtensionContextScope(&#8230;&#8203;)</code> method to return
 <code>TEST_METHOD</code> to support injecting test specific data into constructor parameters of the
-test class instance. Doing so causes a test-specific <code><a href="../api/org.junit.jupiter.api/org/junit/jupiter/api/extension/ExtensionContext.html" class="xref attachment">ExtensionContext</a></code> to be used while
-resolving constructor parameters, unless the
-<a href="../writing-tests/test-instance-lifecycle.html" class="xref page">test instance lifecycle</a> is set to <code>PER_CLASS</code>.</p>
+test class instance. Doing so causes a test-specific <code><a href="../api/org.junit.jupiter.api/org/junit/jupiter/api/extension/ExtensionContext.html" class="xref attachment">ExtensionContext</a></code> (or an
+invocation-scoped <code><a href="../api/org.junit.jupiter.api/org/junit/jupiter/api/extension/ExtensionContext.html" class="xref attachment">ExtensionContext</a></code> when the <code>PER_CLASS_INVOCATION</code> lifecycle is used)
+to be used while resolving constructor parameters, unless the
+<a href="../writing-tests/test-instance-lifecycle.html" class="xref page">test instance lifecycle</a> is set to
+<code>PER_CLASS</code>.</p>
 </div>
 </td>
 </tr>

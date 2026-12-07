@@ -184,7 +184,9 @@ called with a test-method scoped <code>ExtensionContext</code> instead of a
 test-class scoped context. Note, however, that a test-class scoped context
 will always be supplied if the
 <a href="../TestInstance.Lifecycle.html#PER_CLASS"><code>PER_CLASS</code></a>
-test instance lifecycle is used.
+test instance lifecycle is used, and an invocation-scoped context will be
+supplied if the
+<a href="../TestInstance.Lifecycle.html#PER_CLASS_INVOCATION"><code>PER_CLASS_INVOCATION</code></a> lifecycle is used.
 
 <ul>
 <li><a href="InvocationInterceptor.html" title="interface in org.junit.jupiter.api.extension"><code>InvocationInterceptor</code></a>: only the
@@ -230,7 +232,8 @@ of the above extension APIs will observe the following differences.
     <a href="ExtensionContext.html#getTestMethod()"><code>getTestMethod()</code></a> is no longer
     empty, unless the
     <a href="../TestInstance.Lifecycle.html#PER_CLASS"><code>PER_CLASS</code></a>
-    test instance lifecycle is used.
+    or
+    <a href="../TestInstance.Lifecycle.html#PER_CLASS_INVOCATION"><code>PER_CLASS_INVOCATION</code></a> test instance lifecycle is used.
   </li>
   <li>
     If the extension adds a <a href="ExtensionContext.Store.CloseableResource.html" title="interface in org.junit.jupiter.api.extension"><code>CloseableResource</code></a> or <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/AutoCloseable.html" title="class or interface in java.lang" class="external-link"><code>AutoCloseable</code></a> to the
@@ -243,7 +246,8 @@ of the above extension APIs will observe the following differences.
     Extensions can now access data previously stored by a
     <a href="TestTemplateInvocationContext.html" title="interface in org.junit.jupiter.api.extension"><code>TestTemplateInvocationContext</code></a>, unless the
     <a href="../TestInstance.Lifecycle.html#PER_CLASS"><code>PER_CLASS</code></a>
-    test instance lifecycle is used.
+    or
+    <a href="../TestInstance.Lifecycle.html#PER_CLASS_INVOCATION"><code>PER_CLASS_INVOCATION</code></a> test instance lifecycle is used.
   </li>
 </ul>
 

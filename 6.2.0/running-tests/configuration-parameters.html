@@ -1811,6 +1811,36 @@ Value must be the fully qualified name of a class that implements <a href="../ap
 </div>
 </div>
 <div class="sect3">
+<h4 id="junit-jupiter-testinstance-lifecycle-classtemplate-default"><a class="anchor" href="#junit-jupiter-testinstance-lifecycle-classtemplate-default"></a><code>junit.jupiter.testinstance.lifecycle.classtemplate.default</code></h4>
+<div class="paragraph">
+<p>Property name used to set the default test instance lifecycle mode for &#64;ClassTemplate classes.</p>
+</div>
+<table class="tableblock frame-none grid-rows stripes-odd stretch">
+<colgroup>
+<col style="width: 1%;">
+<col style="width: 99%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Value</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Description</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>per_class</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">When using this mode, a new test instance will be created once per test class or class template.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>per_method</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">When using this mode, a new test instance will be created for each test method, test factory method, or test template method.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>per_class_invocation</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">When using this mode, a new test instance will be created once per invocation of a &#64;ClassTemplate.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
 <h4 id="junit-jupiter-testinstance-lifecycle-default"><a class="anchor" href="#junit-jupiter-testinstance-lifecycle-default"></a><code>junit.jupiter.testinstance.lifecycle.default</code></h4>
 <div class="paragraph">
 <p>Property name used to set the default test instance lifecycle mode.</p>

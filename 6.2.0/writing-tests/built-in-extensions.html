@@ -1051,10 +1051,14 @@ after <code>@AfterAll</code> methods have executed for the test class. A non-sta
 field will be closed before the current test class instance is destroyed. Specifically, if
 the test class is configured with <code>@TestInstance(Lifecycle.PER_METHOD)</code> semantics, a
 non-static <code>@AutoClose</code> field will be closed after the execution of each test method, test
-factory method, or test template method. However, if the test class is configured with
-<code>@TestInstance(Lifecycle.PER_CLASS)</code> semantics, a non-static <code>@AutoClose</code> field will not
-be closed until the current test class instance is no longer needed, which means after
-<code>@AfterAll</code> methods and after all <code>static</code> <code>@AutoClose</code> fields have been closed.</p>
+factory method, or test template method. If a <code><a href="../api/org.junit.jupiter.api/org/junit/jupiter/api/ClassTemplate.html" class="xref attachment">@ClassTemplate</a></code> is configured with
+<code>@TestInstance(Lifecycle.PER_CLASS_INVOCATION)</code> semantics, a non-static <code>@AutoClose</code> field
+will be closed after the execution of each class template invocation (before <code>@AfterAll</code>
+methods and <code>static</code> <code>@AutoClose</code> fields are closed). Finally, if the test class is
+configured with <code>@TestInstance(Lifecycle.PER_CLASS)</code> semantics, a non-static <code>@AutoClose</code>
+field will not be closed until the current test class instance is no longer needed, which
+means after <code>@AfterAll</code> methods and after all <code>static</code> <code>@AutoClose</code> fields have been
+closed.</p>
 </div>
 <div class="paragraph">
 <p>The following example demonstrates how to annotate an instance field with <code>@AutoClose</code> so

@@ -79,6 +79,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#getTags()" tabindex="0">getTags()</a></li>
+<li><a href="#validateTestInstanceLifecycle(org.junit.platform.engine.support.discovery.DiscoveryIssueReporter)" tabindex="0">validateTestInstanceLifecycle(DiscoveryIssueReporter)</a></li>
 <li><a href="#validateCoreLifecycleMethods(org.junit.platform.engine.support.discovery.DiscoveryIssueReporter)" tabindex="0">validateCoreLifecycleMethods(DiscoveryIssueReporter)</a></li>
 <li><a href="#validateClassTemplateInvocationLifecycleMethods(org.junit.platform.engine.support.discovery.DiscoveryIssueReporter)" tabindex="0">validateClassTemplateInvocationLifecycleMethods(DiscoveryIssueReporter)</a></li>
 <li><a href="#getDynamicDescendantFilter()" tabindex="0">getDynamicDescendantFilter()</a></li>
@@ -264,9 +265,12 @@ tests.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#validateCoreLifecycleMethods(org.junit.platform.engine.support.discovery.DiscoveryIssueReporter)" class="member-name-link">validateCoreLifecycleMethods</a><wbr>(<a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/discovery/DiscoveryIssueReporter.html" title="interface in org.junit.platform.engine.support.discovery">DiscoveryIssueReporter</a>&nbsp;reporter)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="ClassTemplateTestDescriptor.html" title="class in org.junit.jupiter.engine.descriptor">ClassTemplateTestDescriptor</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withUniqueId(java.util.function.UnaryOperator)" class="member-name-link">withUniqueId</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/UniqueId.html" title="class in org.junit.platform.engine">UniqueId</a>&gt;&nbsp;uniqueIdTransformer)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#validateTestInstanceLifecycle(org.junit.platform.engine.support.discovery.DiscoveryIssueReporter)" class="member-name-link">validateTestInstanceLifecycle</a><wbr>(<a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/discovery/DiscoveryIssueReporter.html" title="interface in org.junit.platform.engine.support.discovery">DiscoveryIssueReporter</a>&nbsp;reporter)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="ClassTemplateTestDescriptor.html" title="class in org.junit.jupiter.engine.descriptor">ClassTemplateTestDescriptor</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withUniqueId(java.util.function.UnaryOperator)" class="member-name-link">withUniqueId</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/UniqueId.html" title="class in org.junit.platform.engine">UniqueId</a>&gt;&nbsp;uniqueIdTransformer)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns shallow copy (without children) of this descriptor with the supplied unique ID.</div>
 </div>
 </div>
@@ -398,6 +402,18 @@ but potentially empty</dd>
 <li><a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/TestTag.html" title="class in org.junit.platform.engine"><code>TestTag</code></a></li>
 </ul>
 </dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="validateTestInstanceLifecycle(org.junit.platform.engine.support.discovery.DiscoveryIssueReporter)">
+<h3>validateTestInstanceLifecycle</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">validateTestInstanceLifecycle</span><wbr><span class="parameters">(<a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/discovery/DiscoveryIssueReporter.html" title="interface in org.junit.platform.engine.support.discovery">DiscoveryIssueReporter</a>&nbsp;reporter)</span></div>
+<dl class="notes">
+<dt>Overrides:</dt>
+<dd><code><a href="ClassBasedTestDescriptor.html#validateTestInstanceLifecycle(org.junit.platform.engine.support.discovery.DiscoveryIssueReporter)">validateTestInstanceLifecycle</a></code>&nbsp;in class&nbsp;<code><a href="ClassBasedTestDescriptor.html" title="class in org.junit.jupiter.engine.descriptor">ClassBasedTestDescriptor</a></code></dd>
 </dl>
 </div>
 </section>

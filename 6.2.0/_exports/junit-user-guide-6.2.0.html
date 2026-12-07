@@ -4836,17 +4836,42 @@ easier to implement non-static <code>@BeforeAll</code> and <code>@AfterAll</code
 <code>@MethodSource</code> factory methods by switching to the "per-class" test instance lifecycle
 mode.</p>
 </div>
+<div class="paragraph">
+<p>For <a href="#writing-tests-class-templates">class templates</a> (such as
+<a href="#writing-tests-parameterized-classes-and-tests"><code>@ParameterizedClass</code></a>), you can
+also use <code>@TestInstance(Lifecycle.PER_CLASS_INVOCATION)</code> to create a new test instance
+once per invocation of the class template rather than sharing a single instance across
+all invocations. This mode is only allowed on <code>@ClassTemplate</code> classes; using it on a
+non-<code>@ClassTemplate</code> test class results in a discovery error. With
+<code>PER_CLASS_INVOCATION</code>, <code>@BeforeAll</code> and <code>@AfterAll</code> methods must be <code>static</code>,
+<code>@BeforeParameterizedClassInvocation</code> and <code>@AfterParameterizedClassInvocation</code> methods
+may be non-static, constructor injection is supported for <code>@ParameterizedClass</code>, and
+separate invocations of the class template may execute concurrently while keeping test
+methods within each invocation on the same thread by default. Since arguments are
+resolved before any invocation exists, <code>@MethodSource</code> factory methods and <code>@FieldSource</code>
+fields that supply arguments to the <code>@ParameterizedClass</code> itself must be <code>static</code>.</p>
+</div>
+<div class="paragraph">
+<p>Note that configuring a <code>MethodOrderer</code> whose default execution mode is <code>SAME_THREAD</code>
+(which applies to all built-in orderers) also causes the invocations of the class
+template to be executed sequentially unless the class is annotated with
+<code>@Execution(CONCURRENT)</code>.</p>
+</div>
 <h4 id="writing-tests-test-instance-lifecycle:::default" class="discrete">Changing the Default Test Instance Lifecycle</h4>
 <div class="paragraph">
 <p>If a test class or test interface is not annotated with <code>@TestInstance</code>, JUnit Jupiter
 will use a <em>default</em> lifecycle mode. The standard <em>default</em> mode is <code>PER_METHOD</code>;
 however, it is possible to change the <em>default</em> for the execution of an entire test plan.
 To change the default test instance lifecycle mode, set the
-<code>junit.jupiter.testinstance.lifecycle.default</code> <em>configuration parameter</em> to the name of
-an enum constant defined in <code>TestInstance.Lifecycle</code>, ignoring case. This can be supplied
-as a JVM system property, as a <em>configuration parameter</em> in the
-<code>LauncherDiscoveryRequest</code> that is passed to the <code>Launcher</code>, or via the JUnit Platform
-configuration file (see <a href="#running-tests-configuration-parameters">Configuration Parameters</a> for details).</p>
+<code>junit.jupiter.testinstance.lifecycle.default</code> <em>configuration parameter</em> to <code>PER_CLASS</code> or
+<code>PER_METHOD</code>, ignoring case. To override the default lifecycle mode specifically for
+<code>@ClassTemplate</code> classes (including <code>PER_CLASS_INVOCATION</code>), you can also set the
+<code>junit.jupiter.testinstance.lifecycle.classtemplate.default</code> <em>configuration parameter</em>,
+which takes precedence over <code>junit.jupiter.testinstance.lifecycle.default</code> for class
+templates and does not affect regular test classes. Both can be supplied as a JVM system
+property, as a <em>configuration parameter</em> in the <code>LauncherDiscoveryRequest</code> that is passed
+to the <code>Launcher</code>, or via the JUnit Platform configuration file (see
+<a href="#running-tests-configuration-parameters">Configuration Parameters</a> for details).</p>
 </div>
 <div class="paragraph">
 <p>For example, to set the default test instance lifecycle mode to <code>Lifecycle.PER_CLASS</code>,
@@ -6817,10 +6842,11 @@ will be used.</p>
 <i class="fa icon-warning" title="Warning"></i>
 </td>
 <td class="content">
-Constructor injection can only be used with the (default) <code>PER_METHOD</code>
+Constructor injection can only be used with the <code>PER_METHOD</code> (default) or
+<code>PER_CLASS_INVOCATION</code>
 <a href="#writing-tests-test-instance-lifecycle">test instance lifecycle</a> mode. Please use
-<a href="#writing-tests-parameterized-classes-and-tests:::consuming-arguments-field-injection">field injection</a>
-with the <code>PER_CLASS</code> mode instead.
+<a href="#writing-tests-parameterized-classes-and-tests:::consuming-arguments-field-injection">field injection</a> with the <code>PER_CLASS</code> mode
+instead.
 </td>
 </tr>
 </table>
@@ -7710,7 +7736,9 @@ or external classes.</p>
 <div class="paragraph">
 <p>Factory methods within the test class must be <code>static</code> unless the test class is annotated
 with <code>@TestInstance(Lifecycle.PER_CLASS)</code>; whereas, factory methods in external classes
-must always be <code>static</code>.</p>
+must always be <code>static</code>. With <code>@TestInstance(Lifecycle.PER_CLASS_INVOCATION)</code>, factory
+methods within the test class may also be non-static when used by a <code>@ParameterizedTest</code>
+method, but not when they supply the arguments of the <code>@ParameterizedClass</code> itself.</p>
 </div>
 <div class="paragraph">
 <p>Each factory method must generate a <em>stream</em> of <em>arguments</em>, and each set of arguments
@@ -8216,7 +8244,9 @@ classes.</p>
 <div class="paragraph">
 <p>Fields within the test class must be <code>static</code> unless the test class is annotated with
 <code>@TestInstance(Lifecycle.PER_CLASS)</code>; whereas, fields in external classes must always be
-<code>static</code>.</p>
+<code>static</code>. With <code>@TestInstance(Lifecycle.PER_CLASS_INVOCATION)</code>, fields within the test
+class may also be non-static when used by a <code>@ParameterizedTest</code> method, but not when
+they supply the arguments of the <code>@ParameterizedClass</code> itself.</p>
 </div>
 <div class="paragraph">
 <p>Each field must be able to supply a <em>stream</em> of arguments, and each set of "arguments"
@@ -11083,7 +11113,8 @@ are not resolved for regular lifecycle methods (for example, <code>@BeforeEach</
 <code><a href="../../../6.2.0/api/org.junit.jupiter.params/org/junit/jupiter/params/BeforeParameterizedClassInvocation.html">@BeforeParameterizedClassInvocation</a></code> and <code><a href="../../../6.2.0/api/org.junit.jupiter.params/org/junit/jupiter/params/AfterParameterizedClassInvocation.html">@AfterParameterizedClassInvocation</a></code> lifecycle
 methods that are called once before/after each invocation of the parameterized class.
 These methods must be <code>static</code> unless the parameterized class is configured to use
-<code>@TestInstance(Lifecycle.PER_CLASS)</code> (see <a href="#writing-tests-test-instance-lifecycle">Test Instance Lifecycle</a>).</p>
+<code>@TestInstance(Lifecycle.PER_CLASS)</code> or <code>@TestInstance(Lifecycle.PER_CLASS_INVOCATION)</code>
+(see <a href="#writing-tests-test-instance-lifecycle">Test Instance Lifecycle</a>).</p>
 </div>
 <div class="paragraph">
 <p>These lifecycle methods may optionally declare parameters that are resolved depending on
@@ -12477,12 +12508,13 @@ junit.jupiter.execution.parallel.mode.default = concurrent</code></pre>
 </div>
 <div class="paragraph">
 <p>The default execution mode is applied to all nodes of the test tree with a few notable
-exceptions, namely test classes that use the <code>Lifecycle.PER_CLASS</code> mode or a
-<code><a href="../../../6.2.0/api/org.junit.jupiter.api/org/junit/jupiter/api/MethodOrderer.html">MethodOrderer</a></code>. In the former case, test authors have to ensure that the test class is
+exceptions, namely test classes that use the <code>Lifecycle.PER_CLASS</code> mode, the
+<code>Lifecycle.PER_CLASS_INVOCATION</code> mode (within each invocation of a <code>@ClassTemplate</code>), or a
+<code><a href="../../../6.2.0/api/org.junit.jupiter.api/org/junit/jupiter/api/MethodOrderer.html">MethodOrderer</a></code>. In the former cases, test authors have to ensure that the test class is
 thread-safe; in the latter, concurrent execution might conflict with the configured
-execution order. Thus, in both cases, test methods in such test classes are only executed
-concurrently if the <code>@Execution(CONCURRENT)</code> annotation is present on the test class or
-method.</p>
+execution order. Thus, in all of these cases, test methods in such test classes are only
+executed concurrently if the <code>@Execution(CONCURRENT)</code> annotation is present on the test
+class or method.</p>
 </div>
 <div class="paragraph">
 <p>You can use the <code>@Execution</code> annotation to explicitly configure the execution mode for a
@@ -13929,10 +13961,14 @@ after <code>@AfterAll</code> methods have executed for the test class. A non-sta
 field will be closed before the current test class instance is destroyed. Specifically, if
 the test class is configured with <code>@TestInstance(Lifecycle.PER_METHOD)</code> semantics, a
 non-static <code>@AutoClose</code> field will be closed after the execution of each test method, test
-factory method, or test template method. However, if the test class is configured with
-<code>@TestInstance(Lifecycle.PER_CLASS)</code> semantics, a non-static <code>@AutoClose</code> field will not
-be closed until the current test class instance is no longer needed, which means after
-<code>@AfterAll</code> methods and after all <code>static</code> <code>@AutoClose</code> fields have been closed.</p>
+factory method, or test template method. If a <code><a href="../../../6.2.0/api/org.junit.jupiter.api/org/junit/jupiter/api/ClassTemplate.html">@ClassTemplate</a></code> is configured with
+<code>@TestInstance(Lifecycle.PER_CLASS_INVOCATION)</code> semantics, a non-static <code>@AutoClose</code> field
+will be closed after the execution of each class template invocation (before <code>@AfterAll</code>
+methods and <code>static</code> <code>@AutoClose</code> fields are closed). Finally, if the test class is
+configured with <code>@TestInstance(Lifecycle.PER_CLASS)</code> semantics, a non-static <code>@AutoClose</code>
+field will not be closed until the current test class instance is no longer needed, which
+means after <code>@AfterAll</code> methods and after all <code>static</code> <code>@AutoClose</code> fields have been
+closed.</p>
 </div>
 <div class="paragraph">
 <p>The following example demonstrates how to annotate an instance field with <code>@AutoClose</code> so
@@ -18650,6 +18686,34 @@ Defaults to <code><a href="attachment$api/org.junit.jupiter.api/org/junit/jupite
 <p>Property name used to set the default class orderer class name.
 Value must be the fully qualified name of a class that implements <a href="attachment$api/org.junit.jupiter.api/org/junit/jupiter/api/ClassOrderer.html">ClassOrderer</a>.</p>
 </div>
+<h6 id="running-tests-configuration-parameters:::junit-jupiter-testinstance-lifecycle-classtemplate-default" class="discrete"><code>junit.jupiter.testinstance.lifecycle.classtemplate.default</code></h6>
+<div class="paragraph">
+<p>Property name used to set the default test instance lifecycle mode for &#64;ClassTemplate classes.</p>
+</div>
+<table class="tableblock frame-none grid-rows stripes-odd stretch">
+<colgroup>
+<col style="width: 1%;">
+<col style="width: 99%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Value</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Description</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>per_class</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">When using this mode, a new test instance will be created once per test class or class template.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>per_method</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">When using this mode, a new test instance will be created for each test method, test factory method, or test template method.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>per_class_invocation</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">When using this mode, a new test instance will be created once per invocation of a &#64;ClassTemplate.</p></td>
+</tr>
+</tbody>
+</table>
 <h6 id="running-tests-configuration-parameters:::junit-jupiter-testinstance-lifecycle-default" class="discrete"><code>junit.jupiter.testinstance.lifecycle.default</code></h6>
 <div class="paragraph">
 <p>Property name used to set the default test instance lifecycle mode.</p>
@@ -20456,9 +20520,11 @@ those provided in <code>java.lang.reflect.Parameter</code> in order to avoid thi
 <div class="paragraph">
 <p>You may override the <code>getTestInstantiationExtensionContextScope(&#8230;&#8203;)</code> method to return
 <code>TEST_METHOD</code> to support injecting test specific data into constructor parameters of the
-test class instance. Doing so causes a test-specific <code><a href="../../../6.2.0/api/org.junit.jupiter.api/org/junit/jupiter/api/extension/ExtensionContext.html">ExtensionContext</a></code> to be used while
-resolving constructor parameters, unless the
-<a href="#writing-tests-test-instance-lifecycle">test instance lifecycle</a> is set to <code>PER_CLASS</code>.</p>
+test class instance. Doing so causes a test-specific <code><a href="../../../6.2.0/api/org.junit.jupiter.api/org/junit/jupiter/api/extension/ExtensionContext.html">ExtensionContext</a></code> (or an
+invocation-scoped <code><a href="../../../6.2.0/api/org.junit.jupiter.api/org/junit/jupiter/api/extension/ExtensionContext.html">ExtensionContext</a></code> when the <code>PER_CLASS_INVOCATION</code> lifecycle is used)
+to be used while resolving constructor parameters, unless the
+<a href="#writing-tests-test-instance-lifecycle">test instance lifecycle</a> is set to
+<code>PER_CLASS</code>.</p>
 </div>
 </td>
 </tr>
@@ -22451,6 +22517,13 @@ method&#8201;&#8212;&#8201;<em>after</em> <code><a href="../../../6.2.0/api/org.
 invoked but <em>before</em> <code><a href="../../../6.2.0/api/org.junit.jupiter.api/org/junit/jupiter/api/extension/BeforeEachCallback.html">BeforeEachCallback</a></code> extensions and <code>@BeforeEach</code> methods.</p>
 </li>
 <li>
+<p>With the <code>PER_CLASS_INVOCATION</code> lifecycle on a <code><a href="../../../6.2.0/api/org.junit.jupiter.api/org/junit/jupiter/api/ClassTemplate.html">@ClassTemplate</a></code>, a new test instance is
+created once per invocation of the class template&#8201;&#8212;&#8201;<em>after</em> <code>BeforeAllCallback</code>
+extensions and <code>@BeforeAll</code> methods have been invoked, but <em>before</em> the
+<code><a href="../../../6.2.0/api/org.junit.jupiter.api/org/junit/jupiter/api/extension/BeforeClassTemplateInvocationCallback.html">BeforeClassTemplateInvocationCallback</a></code> extensions and invocation lifecycle methods of
+that invocation are invoked.</p>
+</li>
+<li>
 <p>With the <code>PER_CLASS</code> lifecycle, the test instance is created only once per test class&#8201;&#8212;&#8201;<em>before</em> the <code>BeforeAllCallback</code> extensions and <code>@BeforeAll</code> methods of that class
 are invoked, so that non-static <code>@BeforeAll</code> methods can be invoked on it.</p>
 </li>
@@ -22462,7 +22535,9 @@ are invoked, so that non-static <code>@BeforeAll</code> methods can be invoked o
 does not exist yet when constructor parameters are resolved. Instead, both <code>beforeAll()</code>
 and <code>resolveParameter()</code> should obtain the value via a shared helper method that creates
 and initializes it lazily using <code>Store.computeIfAbsent(&#8230;&#8203;)</code>. Whichever of them is
-invoked first then creates the value, and the other one reuses it.</p>
+invoked first then creates the value, and the other one reuses it. Similarly, with the
+<code>PER_CLASS_INVOCATION</code> lifecycle, a <code>ParameterResolver</code> should not rely on a value that
+a <code>BeforeClassTemplateInvocationCallback</code> puts into the <code>Store</code>.</p>
 </div>
 <div id="extensions-keeping-state-in-extensions:::tabs-5" class="exampleblock">
 <div class="title">Lazily creating a resource shared by <code><em>beforeAll()</em></code> and <code><em>resolveParameter()</em></code></div>
@@ -29755,6 +29830,15 @@ test source <code>URI</code> for a <code>@TestTemplate</code> invocation.</p>
 <li>
 <p>Update error message to explain why <code>@EnabledForJreRange(min = JRE.JAVA_17)</code> has no
 effect and why <code>@DisabledForJreRange(min = JRE.JAVA_17)</code> is always disabled.</p>
+</li>
+<li>
+<p>New <code>TestInstance.Lifecycle.PER_CLASS_INVOCATION</code> mode for creating one test instance
+per <code>@ClassTemplate</code> invocation, along with the
+<code>junit.jupiter.testinstance.lifecycle.classtemplate.default</code> configuration parameter.
+The new mode is only supported for class templates such as <code>@ParameterizedClass</code>; using
+it on other test classes or via the <code>junit.jupiter.testinstance.lifecycle.default</code>
+configuration parameter is reported as an error. Extension authors should note that
+<code>ExtensionContext.getTestInstanceLifecycle()</code> may now return the new constant.</p>
 </li>
 </ul>
 </div>
