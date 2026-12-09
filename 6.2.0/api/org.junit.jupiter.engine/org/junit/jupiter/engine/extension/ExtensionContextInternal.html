@@ -65,6 +65,9 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#getExtensions(java.lang.Class)" tabindex="0">getExtensions(Class)</a></li>
+<li><a href="#reportDeferredEntries()" tabindex="0">reportDeferredEntries()</a></li>
+<li><a href="#discardDeferredEntriesForSkippedDescriptor()" tabindex="0">discardDeferredEntriesForSkippedDescriptor()</a></li>
+<li><a href="#discardSubsequentEntriesForFinishedDescriptor()" tabindex="0">discardSubsequentEntriesForFinishedDescriptor()</a></li>
 </ol>
 </li>
 </ol>
@@ -120,10 +123,28 @@ extends <a href="../../../../../../org.junit.jupiter.api/org/junit/jupiter/api/e
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#discardDeferredEntriesForSkippedDescriptor()" class="member-name-link">discardDeferredEntriesForSkippedDescriptor</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Discard all report and file entries published via this context so far
+and discard subsequent ones immediately.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#discardSubsequentEntriesForFinishedDescriptor()" class="member-name-link">discardSubsequentEntriesForFinishedDescriptor</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Discard all report and file entries published via this context from
+now on because the corresponding container or test has finished.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>&lt;E extends <a href="../../../../../../org.junit.jupiter.api/org/junit/jupiter/api/extension/Extension.html" title="interface in org.junit.jupiter.api.extension">Extension</a>&gt;<br><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;E&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getExtensions(java.lang.Class)" class="member-name-link">getExtensions</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;E&gt;&nbsp;extensionType)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Returns a list of registered extension at this context of the passed <code>extensionType</code>.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#reportDeferredEntries()" class="member-name-link">reportDeferredEntries</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Report all report and file entries published via this context so far
+and report subsequent ones immediately.</div>
 </div>
 </div>
 </div>
@@ -155,6 +176,61 @@ extends <a href="../../../../../../org.junit.jupiter.api/org/junit/jupiter/api/e
 <dd><code>extensionType</code> - the extension type</dd>
 <dt>Returns:</dt>
 <dd>the list of extensions</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="reportDeferredEntries()">
+<h3>reportDeferredEntries</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/1.1.2/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/1.1.2/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/1.1.2/api/org/apiguardian/api/API.Status.html#INTERNAL" title="class or interface in org.apiguardian.api" class="external-link">INTERNAL</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/1.1.2/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="6.2")
+</span><span class="return-type">void</span>&nbsp;<span class="element-name">reportDeferredEntries</span>()</div>
+<div class="block">Report all report and file entries published via this context so far
+and report subsequent ones immediately.
+
+<p>Entries are deferred until this method is called so that they are
+not reported before the corresponding container or test was started.</div>
+<dl class="notes">
+<dt>Since:</dt>
+<dd>6.2</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="discardDeferredEntriesForSkippedDescriptor()">
+<h3>discardDeferredEntriesForSkippedDescriptor</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/1.1.2/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/1.1.2/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/1.1.2/api/org/apiguardian/api/API.Status.html#INTERNAL" title="class or interface in org.apiguardian.api" class="external-link">INTERNAL</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/1.1.2/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="6.2")
+</span><span class="return-type">void</span>&nbsp;<span class="element-name">discardDeferredEntriesForSkippedDescriptor</span>()</div>
+<div class="block">Discard all report and file entries published via this context so far
+and discard subsequent ones immediately.
+
+<p>Does nothing if <a href="#reportDeferredEntries()"><code>reportDeferredEntries()</code></a> has been called.</div>
+<dl class="notes">
+<dt>Since:</dt>
+<dd>6.2</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="discardSubsequentEntriesForFinishedDescriptor()">
+<h3>discardSubsequentEntriesForFinishedDescriptor</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations"><a href="https://apiguardian-team.github.io/apiguardian/docs/1.1.2/api/org/apiguardian/api/API.html" title="class or interface in org.apiguardian.api" class="external-link">@API</a>(<a href="https://apiguardian-team.github.io/apiguardian/docs/1.1.2/api/org/apiguardian/api/API.html#status()" title="class or interface in org.apiguardian.api" class="external-link">status</a>=<a href="https://apiguardian-team.github.io/apiguardian/docs/1.1.2/api/org/apiguardian/api/API.Status.html#INTERNAL" title="class or interface in org.apiguardian.api" class="external-link">INTERNAL</a>,
+     <a href="https://apiguardian-team.github.io/apiguardian/docs/1.1.2/api/org/apiguardian/api/API.html#since()" title="class or interface in org.apiguardian.api" class="external-link">since</a>="6.2")
+</span><span class="return-type">void</span>&nbsp;<span class="element-name">discardSubsequentEntriesForFinishedDescriptor</span>()</div>
+<div class="block">Discard all report and file entries published via this context from
+now on because the corresponding container or test has finished.
+
+<p>Does nothing unless <a href="#reportDeferredEntries()"><code>reportDeferredEntries()</code></a> has been called.</div>
+<dl class="notes">
+<dt>Since:</dt>
+<dd>6.2</dd>
 </dl>
 </div>
 </section>

@@ -347,8 +347,10 @@ information to the reporting infrastructure &mdash; for example:
     <li>Information about test context or test data</li>
 </ul>
 
-<p>The current lifecycle state of the supplied <code>TestDescriptor</code> is
-not relevant: reporting events can occur at any time.</div>
+<p>This method may only be called after <a href="#executionStarted(org.junit.platform.engine.TestDescriptor)"><code>executionStarted(TestDescriptor)</code></a> and
+before <a href="#executionFinished(org.junit.platform.engine.TestDescriptor,org.junit.platform.engine.TestExecutionResult)"><code>executionFinished(TestDescriptor, TestExecutionResult)</code></a> has been called for the supplied
+<code>TestDescriptor</code>. In particular, it must not be called for a test
+or container that has been <a href="#executionSkipped(org.junit.platform.engine.TestDescriptor,java.lang.String)">skipped</a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>testDescriptor</code> - the descriptor of the test or container to which
@@ -376,8 +378,10 @@ directory by attaching it to a test or container &mdash; for example:
     <li>Test output directory</li>
 </ul>
 
-<p>The current lifecycle state of the supplied <code>TestDescriptor</code> is
-not relevant: file events can occur at any time.</div>
+<p>This method may only be called after <a href="#executionStarted(org.junit.platform.engine.TestDescriptor)"><code>executionStarted(TestDescriptor)</code></a> and
+before <a href="#executionFinished(org.junit.platform.engine.TestDescriptor,org.junit.platform.engine.TestExecutionResult)"><code>executionFinished(TestDescriptor, TestExecutionResult)</code></a> has been called for the supplied
+<code>TestDescriptor</code>. In particular, it must not be called for a test
+or container that has been <a href="#executionSkipped(org.junit.platform.engine.TestDescriptor,java.lang.String)">skipped</a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>testDescriptor</code> - the descriptor of the test or container to which

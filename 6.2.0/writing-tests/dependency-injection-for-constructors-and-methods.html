@@ -548,6 +548,22 @@ them to be viewed in IDEs or included in reports.</p>
 <code>stdout</code> or <code>stderr</code> in JUnit 4. Some IDEs print report entries to <code>stdout</code> or display
 them in the user interface for test results.</p>
 </div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Data and files published before the corresponding test has been started – for
+example, from the constructor of a test class – are reported once it has been started. If
+the test is skipped, for example because it is <code>@Disabled</code>, they are discarded and a
+warning is logged instead. The same applies to data and files published after the test
+has finished.
+</td>
+</tr>
+</table>
+</div>
 <div id="tabs-2" class="openblock tabs is-sync is-loading">
 <div class="content">
 <div class="ulist tablist">

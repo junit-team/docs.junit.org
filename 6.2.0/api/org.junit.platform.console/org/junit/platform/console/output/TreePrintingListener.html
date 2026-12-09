@@ -376,7 +376,10 @@ has been skipped</dd>
 <div class="block">Called when additional test reporting data has been published for
 the supplied <a href="../../../../../../org.junit.platform.launcher/org/junit/platform/launcher/TestIdentifier.html" title="class in org.junit.platform.launcher"><code>TestIdentifier</code></a>.
 
-<p>Can be called at any time during the execution of a test plan.</div>
+<p>Called after <a href="../../../../../../org.junit.platform.launcher/org/junit/platform/launcher/TestExecutionListener.html#executionStarted(org.junit.platform.launcher.TestIdentifier)"><code>TestExecutionListener.executionStarted(TestIdentifier)</code></a> and before
+<a href="../../../../../../org.junit.platform.launcher/org/junit/platform/launcher/TestExecutionListener.html#executionFinished(org.junit.platform.launcher.TestIdentifier,org.junit.platform.engine.TestExecutionResult)"><code>TestExecutionListener.executionFinished(TestIdentifier, TestExecutionResult)</code></a> has been called for the supplied
+<code>TestIdentifier</code>; never called for a test or container that has
+been <a href="../../../../../../org.junit.platform.launcher/org/junit/platform/launcher/TestExecutionListener.html#executionSkipped(org.junit.platform.launcher.TestIdentifier,java.lang.String)">skipped</a>.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="../../../../../../org.junit.platform.launcher/org/junit/platform/launcher/TestExecutionListener.html#reportingEntryPublished(org.junit.platform.launcher.TestIdentifier,org.junit.platform.engine.reporting.ReportEntry)">reportingEntryPublished</a></code>&nbsp;in interface&nbsp;<code><a href="../../../../../../org.junit.platform.launcher/org/junit/platform/launcher/TestExecutionListener.html" title="interface in org.junit.platform.launcher">TestExecutionListener</a></code></dd>
@@ -397,7 +400,10 @@ the supplied <a href="../../../../../../org.junit.platform.launcher/org/junit/pl
 <div class="block">Called when a file or directory has been published for the supplied
 <a href="../../../../../../org.junit.platform.launcher/org/junit/platform/launcher/TestIdentifier.html" title="class in org.junit.platform.launcher"><code>TestIdentifier</code></a>.
 
-<p>Can be called at any time during the execution of a test plan.</div>
+<p>Called after <a href="../../../../../../org.junit.platform.launcher/org/junit/platform/launcher/TestExecutionListener.html#executionStarted(org.junit.platform.launcher.TestIdentifier)"><code>TestExecutionListener.executionStarted(TestIdentifier)</code></a> and before
+<a href="../../../../../../org.junit.platform.launcher/org/junit/platform/launcher/TestExecutionListener.html#executionFinished(org.junit.platform.launcher.TestIdentifier,org.junit.platform.engine.TestExecutionResult)"><code>TestExecutionListener.executionFinished(TestIdentifier, TestExecutionResult)</code></a> has been called for the supplied
+<code>TestIdentifier</code>; never called for a test or container that has
+been <a href="../../../../../../org.junit.platform.launcher/org/junit/platform/launcher/TestExecutionListener.html#executionSkipped(org.junit.platform.launcher.TestIdentifier,java.lang.String)">skipped</a>.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="../../../../../../org.junit.platform.launcher/org/junit/platform/launcher/TestExecutionListener.html#fileEntryPublished(org.junit.platform.launcher.TestIdentifier,org.junit.platform.engine.reporting.FileEntry)">fileEntryPublished</a></code>&nbsp;in interface&nbsp;<code><a href="../../../../../../org.junit.platform.launcher/org/junit/platform/launcher/TestExecutionListener.html" title="interface in org.junit.platform.launcher">TestExecutionListener</a></code></dd>

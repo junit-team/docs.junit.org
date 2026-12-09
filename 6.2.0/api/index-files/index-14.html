@@ -280,12 +280,10 @@ should be <em>skipped</em>.</div>
 <dd>
 <div class="block">Callback invoked when the execution of this node has finished.</div>
 </dd>
-<dt><a href="../org.junit.jupiter.engine/org/junit/jupiter/engine/descriptor/TestFactoryTestDescriptor.html#nodeFinished(org.junit.jupiter.engine.execution.JupiterEngineExecutionContext,org.junit.platform.engine.TestDescriptor,org.junit.platform.engine.TestExecutionResult)" class="member-name-link">nodeFinished(JupiterEngineExecutionContext, TestDescriptor, TestExecutionResult)</a> - Method in class org.junit.jupiter.engine.descriptor.<a href="../org.junit.jupiter.engine/org/junit/jupiter/engine/descriptor/TestFactoryTestDescriptor.html" title="class in org.junit.jupiter.engine.descriptor">TestFactoryTestDescriptor</a></dt>
-<dd>
-<div class="block">Override <a href="../org.junit.jupiter.engine/org/junit/jupiter/engine/descriptor/TestMethodTestDescriptor.html#nodeFinished(org.junit.jupiter.engine.execution.JupiterEngineExecutionContext,org.junit.platform.engine.TestDescriptor,org.junit.platform.engine.TestExecutionResult)"><code>TestMethodTestDescriptor.nodeFinished(JupiterEngineExecutionContext, TestDescriptor, TestExecutionResult)</code></a> as a no-op, since
-the <code>TestWatcher</code> API is not supported for <code>@TestFactory</code>
-containers.</div>
-</dd>
+<dt><a href="../org.junit.jupiter.engine/org/junit/jupiter/engine/descriptor/JupiterEngineDescriptor.html#nodeFinished(org.junit.jupiter.engine.execution.JupiterEngineExecutionContext,org.junit.platform.engine.TestDescriptor,org.junit.platform.engine.TestExecutionResult)" class="member-name-link">nodeFinished(JupiterEngineExecutionContext, TestDescriptor, TestExecutionResult)</a> - Method in class org.junit.jupiter.engine.descriptor.<a href="../org.junit.jupiter.engine/org/junit/jupiter/engine/descriptor/JupiterEngineDescriptor.html" title="class in org.junit.jupiter.engine.descriptor">JupiterEngineDescriptor</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="../org.junit.jupiter.engine/org/junit/jupiter/engine/descriptor/JupiterTestDescriptor.html#nodeFinished(org.junit.jupiter.engine.execution.JupiterEngineExecutionContext,org.junit.platform.engine.TestDescriptor,org.junit.platform.engine.TestExecutionResult)" class="member-name-link">nodeFinished(JupiterEngineExecutionContext, TestDescriptor, TestExecutionResult)</a> - Method in class org.junit.jupiter.engine.descriptor.<a href="../org.junit.jupiter.engine/org/junit/jupiter/engine/descriptor/JupiterTestDescriptor.html" title="class in org.junit.jupiter.engine.descriptor">JupiterTestDescriptor</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="../org.junit.jupiter.engine/org/junit/jupiter/engine/descriptor/TestMethodTestDescriptor.html#nodeFinished(org.junit.jupiter.engine.execution.JupiterEngineExecutionContext,org.junit.platform.engine.TestDescriptor,org.junit.platform.engine.TestExecutionResult)" class="member-name-link">nodeFinished(JupiterEngineExecutionContext, TestDescriptor, TestExecutionResult)</a> - Method in class org.junit.jupiter.engine.descriptor.<a href="../org.junit.jupiter.engine/org/junit/jupiter/engine/descriptor/TestMethodTestDescriptor.html" title="class in org.junit.jupiter.engine.descriptor">TestMethodTestDescriptor</a></dt>
 <dd>
 <div class="block">Invoke <a href="../org.junit.jupiter.api/org/junit/jupiter/api/extension/TestWatcher.html#testSuccessful(org.junit.jupiter.api.extension.ExtensionContext)"><code>testSuccessful()</code></a>,
@@ -298,17 +296,10 @@ registered <a href="../org.junit.jupiter.api/org/junit/jupiter/api/extension/Tes
 <dd>
 <div class="block">Callback invoked when the execution of this node has been skipped.</div>
 </dd>
+<dt><a href="../org.junit.jupiter.engine/org/junit/jupiter/engine/descriptor/JupiterTestDescriptor.html#nodeSkipped(org.junit.jupiter.engine.execution.JupiterEngineExecutionContext,org.junit.platform.engine.TestDescriptor,org.junit.platform.engine.support.hierarchical.Node.SkipResult)" class="member-name-link">nodeSkipped(JupiterEngineExecutionContext, TestDescriptor, Node.SkipResult)</a> - Method in class org.junit.jupiter.engine.descriptor.<a href="../org.junit.jupiter.engine/org/junit/jupiter/engine/descriptor/JupiterTestDescriptor.html" title="class in org.junit.jupiter.engine.descriptor">JupiterTestDescriptor</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="../org.junit.jupiter.engine/org/junit/jupiter/engine/descriptor/MethodBasedTestDescriptor.html#nodeSkipped(org.junit.jupiter.engine.execution.JupiterEngineExecutionContext,org.junit.platform.engine.TestDescriptor,org.junit.platform.engine.support.hierarchical.Node.SkipResult)" class="member-name-link">nodeSkipped(JupiterEngineExecutionContext, TestDescriptor, Node.SkipResult)</a> - Method in class org.junit.jupiter.engine.descriptor.<a href="../org.junit.jupiter.engine/org/junit/jupiter/engine/descriptor/MethodBasedTestDescriptor.html" title="class in org.junit.jupiter.engine.descriptor">MethodBasedTestDescriptor</a></dt>
-<dd>
-<div class="block">Invoke <a href="../org.junit.jupiter.api/org/junit/jupiter/api/extension/TestWatcher.html#testDisabled(org.junit.jupiter.api.extension.ExtensionContext,java.util.Optional)"><code>TestWatcher.testDisabled(ExtensionContext, Optional)</code></a> on each
-registered <a href="../org.junit.jupiter.api/org/junit/jupiter/api/extension/TestWatcher.html" title="interface in org.junit.jupiter.api.extension"><code>TestWatcher</code></a>, in registration order.</div>
-</dd>
-<dt><a href="../org.junit.jupiter.engine/org/junit/jupiter/engine/descriptor/TestFactoryTestDescriptor.html#nodeSkipped(org.junit.jupiter.engine.execution.JupiterEngineExecutionContext,org.junit.platform.engine.TestDescriptor,org.junit.platform.engine.support.hierarchical.Node.SkipResult)" class="member-name-link">nodeSkipped(JupiterEngineExecutionContext, TestDescriptor, Node.SkipResult)</a> - Method in class org.junit.jupiter.engine.descriptor.<a href="../org.junit.jupiter.engine/org/junit/jupiter/engine/descriptor/TestFactoryTestDescriptor.html" title="class in org.junit.jupiter.engine.descriptor">TestFactoryTestDescriptor</a></dt>
-<dd>
-<div class="block">Override <a href="../org.junit.jupiter.engine/org/junit/jupiter/engine/descriptor/MethodBasedTestDescriptor.html#nodeSkipped(org.junit.jupiter.engine.execution.JupiterEngineExecutionContext,org.junit.platform.engine.TestDescriptor,org.junit.platform.engine.support.hierarchical.Node.SkipResult)"><code>MethodBasedTestDescriptor.nodeSkipped(JupiterEngineExecutionContext, TestDescriptor, Node.SkipResult)</code></a> as a no-op, since
-the <code>TestWatcher</code> API is not supported for <code>@TestFactory</code>
-containers.</div>
-</dd>
+<dd>&nbsp;</dd>
 <dt><a href="../org.junit.jupiter.params/org/junit/jupiter/params/ArgumentCountValidationMode.html#NONE" class="member-name-link">NONE</a> - Enum constant in enum class org.junit.jupiter.params.<a href="../org.junit.jupiter.params/org/junit/jupiter/params/ArgumentCountValidationMode.html" title="enum class in org.junit.jupiter.params">ArgumentCountValidationMode</a></dt>
 <dd>
 <div class="block">Use the "none" argument count validation mode.</div>

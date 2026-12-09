@@ -68,6 +68,9 @@ loadScripts(document, 'script');</script>
 <li><a href="#getLegacyReportingName()" tabindex="0">getLegacyReportingName()</a></li>
 <li><a href="#getLegacyReportingBaseName()" tabindex="0">getLegacyReportingBaseName()</a></li>
 <li><a href="#getLegacyReportingIndex()" tabindex="0">getLegacyReportingIndex()</a></li>
+<li><a href="#before(org.junit.jupiter.engine.execution.JupiterEngineExecutionContext)" tabindex="0">before(JupiterEngineExecutionContext)</a></li>
+<li><a href="#nodeSkipped(org.junit.jupiter.engine.execution.JupiterEngineExecutionContext,org.junit.platform.engine.TestDescriptor,org.junit.platform.engine.support.hierarchical.Node.SkipResult)" tabindex="0">nodeSkipped(JupiterEngineExecutionContext, TestDescriptor, Node.SkipResult)</a></li>
+<li><a href="#nodeFinished(org.junit.jupiter.engine.execution.JupiterEngineExecutionContext,org.junit.platform.engine.TestDescriptor,org.junit.platform.engine.TestExecutionResult)" tabindex="0">nodeFinished(JupiterEngineExecutionContext, TestDescriptor, TestExecutionResult)</a></li>
 <li><a href="#getExecutionMode()" tabindex="0">getExecutionMode()</a></li>
 <li><a href="#toExecutionMode(org.junit.jupiter.api.parallel.ExecutionMode)" tabindex="0">toExecutionMode(ExecutionMode)</a></li>
 <li><a href="#getExclusiveResources()" tabindex="0">getExclusiveResources()</a></li>
@@ -146,59 +149,78 @@ implements <a href="../../../../../../org.junit.platform.engine/org/junit/platfo
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#cleanUp(org.junit.jupiter.engine.execution.JupiterEngineExecutionContext)" class="member-name-link">cleanUp</a><wbr>(<a href="../execution/JupiterEngineExecutionContext.html" title="class in org.junit.jupiter.engine.execution">JupiterEngineExecutionContext</a>&nbsp;context)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../execution/JupiterEngineExecutionContext.html" title="class in org.junit.jupiter.engine.execution">JupiterEngineExecutionContext</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#before(org.junit.jupiter.engine.execution.JupiterEngineExecutionContext)" class="member-name-link">before</a><wbr>(<a href="../execution/JupiterEngineExecutionContext.html" title="class in org.junit.jupiter.engine.execution">JupiterEngineExecutionContext</a>&nbsp;context)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Execute the <em>before</em> behavior of this node.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#cleanUp(org.junit.jupiter.engine.execution.JupiterEngineExecutionContext)" class="member-name-link">cleanUp</a><wbr>(<a href="../execution/JupiterEngineExecutionContext.html" title="class in org.junit.jupiter.engine.execution">JupiterEngineExecutionContext</a>&nbsp;context)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Clean up the supplied <code>context</code> after execution.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="JupiterTestDescriptor.html" title="class in org.junit.jupiter.engine.descriptor">JupiterTestDescriptor</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#copyIncludingDescendants(java.util.function.UnaryOperator)" class="member-name-link">copyIncludingDescendants</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/UniqueId.html" title="class in org.junit.platform.engine">UniqueId</a>&gt;&nbsp;uniqueIdTransformer)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="JupiterTestDescriptor.html" title="class in org.junit.jupiter.engine.descriptor">JupiterTestDescriptor</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#copyIncludingDescendants(java.util.function.UnaryOperator)" class="member-name-link">copyIncludingDescendants</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/UniqueId.html" title="class in org.junit.platform.engine">UniqueId</a>&gt;&nbsp;uniqueIdTransformer)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a deep copy (with copies of children) of this descriptor with the supplied unique ID.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a><wbr>&lt;<a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/ExclusiveResource.html" title="class in org.junit.platform.engine.support.hierarchical">ExclusiveResource</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getExclusiveResources()" class="member-name-link">getExclusiveResources</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a><wbr>&lt;<a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/ExclusiveResource.html" title="class in org.junit.platform.engine.support.hierarchical">ExclusiveResource</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getExclusiveResources()" class="member-name-link">getExclusiveResources</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get the set of <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/ExclusiveResource.html" title="class in org.junit.platform.engine.support.hierarchical">exclusive resources</a>
 required to execute this node.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.ExecutionMode.html" title="enum class in org.junit.platform.engine.support.hierarchical">Node.ExecutionMode</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getExecutionMode()" class="member-name-link">getExecutionMode</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.ExecutionMode.html" title="enum class in org.junit.platform.engine.support.hierarchical">Node.ExecutionMode</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getExecutionMode()" class="member-name-link">getExecutionMode</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get the preferred of <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.ExecutionMode.html" title="enum class in org.junit.platform.engine.support.hierarchical">execution mode</a> for
 parallel execution of this node.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLegacyReportingBaseName()" class="member-name-link">getLegacyReportingBaseName</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/OptionalInt.html" title="class or interface in java.util" class="external-link">OptionalInt</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLegacyReportingIndex()" class="member-name-link">getLegacyReportingIndex</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLegacyReportingBaseName()" class="member-name-link">getLegacyReportingBaseName</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLegacyReportingName()" class="member-name-link">getLegacyReportingName</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/OptionalInt.html" title="class or interface in java.util" class="external-link">OptionalInt</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLegacyReportingIndex()" class="member-name-link">getLegacyReportingIndex</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLegacyReportingName()" class="member-name-link">getLegacyReportingName</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get the name of this descriptor in a format that is suitable for legacy
 reporting infrastructure &mdash; for example, for reporting systems built
 on the Ant-based XML reporting format for JUnit 4.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>abstract <a href="../execution/JupiterEngineExecutionContext.html" title="class in org.junit.jupiter.engine.execution">JupiterEngineExecutionContext</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#prepare(org.junit.jupiter.engine.execution.JupiterEngineExecutionContext)" class="member-name-link">prepare</a><wbr>(<a href="../execution/JupiterEngineExecutionContext.html" title="class in org.junit.jupiter.engine.execution">JupiterEngineExecutionContext</a>&nbsp;context)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#nodeFinished(org.junit.jupiter.engine.execution.JupiterEngineExecutionContext,org.junit.platform.engine.TestDescriptor,org.junit.platform.engine.TestExecutionResult)" class="member-name-link">nodeFinished</a><wbr>(<a href="../execution/JupiterEngineExecutionContext.html" title="class in org.junit.jupiter.engine.execution">JupiterEngineExecutionContext</a>&nbsp;context,
+ <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/TestDescriptor.html" title="interface in org.junit.platform.engine">TestDescriptor</a>&nbsp;testDescriptor,
+ <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/TestExecutionResult.html" title="class in org.junit.platform.engine">TestExecutionResult</a>&nbsp;result)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Callback invoked when the execution of this node has finished.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#nodeSkipped(org.junit.jupiter.engine.execution.JupiterEngineExecutionContext,org.junit.platform.engine.TestDescriptor,org.junit.platform.engine.support.hierarchical.Node.SkipResult)" class="member-name-link">nodeSkipped</a><wbr>(<a href="../execution/JupiterEngineExecutionContext.html" title="class in org.junit.jupiter.engine.execution">JupiterEngineExecutionContext</a>&nbsp;context,
+ <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/TestDescriptor.html" title="interface in org.junit.platform.engine">TestDescriptor</a>&nbsp;testDescriptor,
+ <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.SkipResult.html" title="class in org.junit.platform.engine.support.hierarchical">Node.SkipResult</a>&nbsp;result)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Callback invoked when the execution of this node has been skipped.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>abstract <a href="../execution/JupiterEngineExecutionContext.html" title="class in org.junit.jupiter.engine.execution">JupiterEngineExecutionContext</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#prepare(org.junit.jupiter.engine.execution.JupiterEngineExecutionContext)" class="member-name-link">prepare</a><wbr>(<a href="../execution/JupiterEngineExecutionContext.html" title="class in org.junit.jupiter.engine.execution">JupiterEngineExecutionContext</a>&nbsp;context)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Must be overridden and return a new context with a new <a href="../../../../../../org.junit.jupiter.api/org/junit/jupiter/api/extension/ExtensionContext.html" title="interface in org.junit.jupiter.api.extension"><code>ExtensionContext</code></a>
 so cleanUp() does not accidentally close the parent context.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.SkipResult.html" title="class in org.junit.platform.engine.support.hierarchical">Node.SkipResult</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#shouldBeSkipped(org.junit.jupiter.engine.execution.JupiterEngineExecutionContext)" class="member-name-link">shouldBeSkipped</a><wbr>(<a href="../execution/JupiterEngineExecutionContext.html" title="class in org.junit.jupiter.engine.execution">JupiterEngineExecutionContext</a>&nbsp;context)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.SkipResult.html" title="class in org.junit.platform.engine.support.hierarchical">Node.SkipResult</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#shouldBeSkipped(org.junit.jupiter.engine.execution.JupiterEngineExecutionContext)" class="member-name-link">shouldBeSkipped</a><wbr>(<a href="../execution/JupiterEngineExecutionContext.html" title="class in org.junit.jupiter.engine.execution">JupiterEngineExecutionContext</a>&nbsp;context)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Determine if the execution of the supplied <code>context</code> should be
 <em>skipped</em>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.ExecutionMode.html" title="enum class in org.junit.platform.engine.support.hierarchical">Node.ExecutionMode</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#toExecutionMode(org.junit.jupiter.api.parallel.ExecutionMode)" class="member-name-link">toExecutionMode</a><wbr>(<a href="../../../../../../org.junit.jupiter.api/org/junit/jupiter/api/parallel/ExecutionMode.html" title="enum class in org.junit.jupiter.api.parallel">ExecutionMode</a>&nbsp;mode)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract <a href="JupiterTestDescriptor.html" title="class in org.junit.jupiter.engine.descriptor">JupiterTestDescriptor</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#withUniqueId(java.util.function.UnaryOperator)" class="member-name-link">withUniqueId</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/UniqueId.html" title="class in org.junit.platform.engine">UniqueId</a>&gt;&nbsp;uniqueIdTransformer)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.ExecutionMode.html" title="enum class in org.junit.platform.engine.support.hierarchical">Node.ExecutionMode</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#toExecutionMode(org.junit.jupiter.api.parallel.ExecutionMode)" class="member-name-link">toExecutionMode</a><wbr>(<a href="../../../../../../org.junit.jupiter.api/org/junit/jupiter/api/parallel/ExecutionMode.html" title="enum class in org.junit.jupiter.api.parallel">ExecutionMode</a>&nbsp;mode)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract <a href="JupiterTestDescriptor.html" title="class in org.junit.jupiter.engine.descriptor">JupiterTestDescriptor</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#withUniqueId(java.util.function.UnaryOperator)" class="member-name-link">withUniqueId</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;<a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/UniqueId.html" title="class in org.junit.platform.engine">UniqueId</a>&gt;&nbsp;uniqueIdTransformer)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Returns shallow copy (without children) of this descriptor with the supplied unique ID.</div>
 </div>
 </div>
@@ -212,7 +234,7 @@ so cleanUp() does not accidentally close the parent context.</div>
 <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-org.junit.platform.engine.support.hierarchical.Node">Methods inherited from interface&nbsp;<a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.html#method-summary" title="interface in org.junit.platform.engine.support.hierarchical">Node</a></h3>
-<code><a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.html#after(C)" title="after(JupiterEngineExecutionContext)">after</a>, <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.html#around(C,org.junit.platform.engine.support.hierarchical.Node.Invocation)" title="around(JupiterEngineExecutionContext, Node.Invocation)">around</a>, <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.html#before(C)" title="before(JupiterEngineExecutionContext)">before</a>, <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.html#execute(C,org.junit.platform.engine.support.hierarchical.Node.DynamicTestExecutor)" title="execute(JupiterEngineExecutionContext, Node.DynamicTestExecutor)">execute</a>, <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.html#isGlobalReadLockRequired()" title="isGlobalReadLockRequired()">isGlobalReadLockRequired</a>, <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.html#nodeFinished(C,org.junit.platform.engine.TestDescriptor,org.junit.platform.engine.TestExecutionResult)" title="nodeFinished(JupiterEngineExecutionContext, TestDescriptor, TestExecutionResult)">nodeFinished</a>, <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.html#nodeSkipped(C,org.junit.platform.engine.TestDescriptor,org.junit.platform.engine.support.hierarchical.Node.SkipResult)" title="nodeSkipped(JupiterEngineExecutionContext, TestDescriptor, Node.SkipResult)">nodeSkipped</a></code></div>
+<code><a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.html#after(C)" title="after(JupiterEngineExecutionContext)">after</a>, <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.html#around(C,org.junit.platform.engine.support.hierarchical.Node.Invocation)" title="around(JupiterEngineExecutionContext, Node.Invocation)">around</a>, <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.html#execute(C,org.junit.platform.engine.support.hierarchical.Node.DynamicTestExecutor)" title="execute(JupiterEngineExecutionContext, Node.DynamicTestExecutor)">execute</a>, <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.html#isGlobalReadLockRequired()" title="isGlobalReadLockRequired()">isGlobalReadLockRequired</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-org.junit.platform.engine.TestDescriptor">Methods inherited from interface&nbsp;<a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/TestDescriptor.html#method-summary" title="interface in org.junit.platform.engine">TestDescriptor</a></h3>
 <code><a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/TestDescriptor.html#accept(org.junit.platform.engine.TestDescriptor.Visitor)" title="accept(TestDescriptor.Visitor)">accept</a>, <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/TestDescriptor.html#getAncestors()" title="getAncestors()">getAncestors</a>, <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/TestDescriptor.html#getDescendants()" title="getDescendants()">getDescendants</a>, <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/TestDescriptor.html#getType()" title="getType()">getType</a>, <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/TestDescriptor.html#isContainer()" title="isContainer()">isContainer</a>, <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/TestDescriptor.html#isRoot()" title="isRoot()">isRoot</a>, <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/TestDescriptor.html#isTest()" title="isTest()">isTest</a>, <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/TestDescriptor.html#mayRegisterTests()" title="mayRegisterTests()">mayRegisterTests</a>, <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/TestDescriptor.html#prune()" title="prune()">prune</a></code></div>
@@ -260,6 +282,80 @@ on the Ant-based XML reporting format for JUnit 4.
 <h3>getLegacyReportingIndex</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/OptionalInt.html" title="class or interface in java.util" class="external-link">OptionalInt</a></span>&nbsp;<span class="element-name">getLegacyReportingIndex</span>()</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="before(org.junit.jupiter.engine.execution.JupiterEngineExecutionContext)">
+<h3>before</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../execution/JupiterEngineExecutionContext.html" title="class in org.junit.jupiter.engine.execution">JupiterEngineExecutionContext</a></span>&nbsp;<span class="element-name">before</span><wbr><span class="parameters">(<a href="../execution/JupiterEngineExecutionContext.html" title="class in org.junit.jupiter.engine.execution">JupiterEngineExecutionContext</a>&nbsp;context)</span></div>
+<div class="block"><span class="description-from-type-label">Description copied from interface:&nbsp;<code><a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.html#before(C)">Node</a></code></span></div>
+<div class="block">Execute the <em>before</em> behavior of this node.
+
+<p>This method will be called once <em>before</em> <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.html#execute(C,org.junit.platform.engine.support.hierarchical.Node.DynamicTestExecutor)">execution</a> of this node.
+
+<p>The default implementation returns the supplied <code>context</code> unmodified.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.html#before(C)">before</a></code>&nbsp;in interface&nbsp;<code><a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.html" title="interface in org.junit.platform.engine.support.hierarchical">Node</a>&lt;<a href="../execution/JupiterEngineExecutionContext.html" title="class in org.junit.jupiter.engine.execution">JupiterEngineExecutionContext</a>&gt;</code></dd>
+<dt>Parameters:</dt>
+<dd><code>context</code> - the context to execute in</dd>
+<dt>Returns:</dt>
+<dd>the new context to be used for children of this node; never
+<code>null</code></dd>
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list-long">
+<li><a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.html#execute(C,org.junit.platform.engine.support.hierarchical.Node.DynamicTestExecutor)"><code>Node.execute(EngineExecutionContext, DynamicTestExecutor)</code></a></li>
+<li><a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.html#after(C)"><code>Node.after(EngineExecutionContext)</code></a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="nodeSkipped(org.junit.jupiter.engine.execution.JupiterEngineExecutionContext,org.junit.platform.engine.TestDescriptor,org.junit.platform.engine.support.hierarchical.Node.SkipResult)">
+<h3>nodeSkipped</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">nodeSkipped</span><wbr><span class="parameters">(<a href="../execution/JupiterEngineExecutionContext.html" title="class in org.junit.jupiter.engine.execution">JupiterEngineExecutionContext</a>&nbsp;context,
+ <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/TestDescriptor.html" title="interface in org.junit.platform.engine">TestDescriptor</a>&nbsp;testDescriptor,
+ <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.SkipResult.html" title="class in org.junit.platform.engine.support.hierarchical">Node.SkipResult</a>&nbsp;result)</span></div>
+<div class="block"><span class="description-from-type-label">Description copied from interface:&nbsp;<code><a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.html#nodeSkipped(C,org.junit.platform.engine.TestDescriptor,org.junit.platform.engine.support.hierarchical.Node.SkipResult)">Node</a></code></span></div>
+<div class="block">Callback invoked when the execution of this node has been skipped.
+
+<p>The default implementation does nothing.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.html#nodeSkipped(C,org.junit.platform.engine.TestDescriptor,org.junit.platform.engine.support.hierarchical.Node.SkipResult)">nodeSkipped</a></code>&nbsp;in interface&nbsp;<code><a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.html" title="interface in org.junit.platform.engine.support.hierarchical">Node</a>&lt;<a href="../execution/JupiterEngineExecutionContext.html" title="class in org.junit.jupiter.engine.execution">JupiterEngineExecutionContext</a>&gt;</code></dd>
+<dt>Parameters:</dt>
+<dd><code>context</code> - the execution context</dd>
+<dd><code>testDescriptor</code> - the test descriptor that was skipped</dd>
+<dd><code>result</code> - the result of skipped execution</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="nodeFinished(org.junit.jupiter.engine.execution.JupiterEngineExecutionContext,org.junit.platform.engine.TestDescriptor,org.junit.platform.engine.TestExecutionResult)">
+<h3>nodeFinished</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">nodeFinished</span><wbr><span class="parameters">(<a href="../execution/JupiterEngineExecutionContext.html" title="class in org.junit.jupiter.engine.execution">JupiterEngineExecutionContext</a>&nbsp;context,
+ <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/TestDescriptor.html" title="interface in org.junit.platform.engine">TestDescriptor</a>&nbsp;testDescriptor,
+ <a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/TestExecutionResult.html" title="class in org.junit.platform.engine">TestExecutionResult</a>&nbsp;result)</span></div>
+<div class="block"><span class="description-from-type-label">Description copied from interface:&nbsp;<code><a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.html#nodeFinished(C,org.junit.platform.engine.TestDescriptor,org.junit.platform.engine.TestExecutionResult)">Node</a></code></span></div>
+<div class="block">Callback invoked when the execution of this node has finished.
+
+<p>The default implementation does nothing.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.html#nodeFinished(C,org.junit.platform.engine.TestDescriptor,org.junit.platform.engine.TestExecutionResult)">nodeFinished</a></code>&nbsp;in interface&nbsp;<code><a href="../../../../../../org.junit.platform.engine/org/junit/platform/engine/support/hierarchical/Node.html" title="interface in org.junit.platform.engine.support.hierarchical">Node</a>&lt;<a href="../execution/JupiterEngineExecutionContext.html" title="class in org.junit.jupiter.engine.execution">JupiterEngineExecutionContext</a>&gt;</code></dd>
+<dt>Parameters:</dt>
+<dd><code>context</code> - the execution context</dd>
+<dd><code>testDescriptor</code> - the test descriptor that was executed</dd>
+<dd><code>result</code> - the result of the execution</dd>
+</dl>
 </div>
 </section>
 </li>

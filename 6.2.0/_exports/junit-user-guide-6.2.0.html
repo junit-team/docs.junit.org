@@ -5448,6 +5448,22 @@ them to be viewed in IDEs or included in reports.</p>
 <code>stdout</code> or <code>stderr</code> in JUnit 4. Some IDEs print report entries to <code>stdout</code> or display
 them in the user interface for test results.</p>
 </div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Data and files published before the corresponding test has been started – for
+example, from the constructor of a test class – are reported once it has been started. If
+the test is skipped, for example because it is <code>@Disabled</code>, they are discarded and a
+warning is logged instead. The same applies to data and files published after the test
+has finished.
+</td>
+</tr>
+</table>
+</div>
 <div id="writing-tests-dependency-injection-for-constructors-and-methods:::tabs-2" class="exampleblock">
 <div class="content">
 <div id="writing-tests-dependency-injection-for-constructors-and-methods:::tabs-2-java" class="dlist">
@@ -26977,6 +26993,12 @@ once. Parent nodes <em>must</em> be reported as started before their children an
 after their children. If a node is reported as skipped, there <em>must not</em> be any events
 reported for its descendants.</p>
 </li>
+<li>
+<p>The <code>reportingEntryPublished</code> and <code>fileEntryPublished</code> methods of the
+<code>EngineExecutionListener</code> <em>must</em> only be called for a <code>TestDescriptor</code> after it has been
+reported as started and before it is reported as finished. They <em>must not</em> be called
+for a node that is reported as skipped.</p>
+</li>
 </ul>
 </div>
 <h5 id="advanced-topics-engines:::requirements-enhanced-compatibility" class="discrete">Enhanced compatibility</h5>
@@ -29661,6 +29683,13 @@ test plan.</p>
 <p>The <code>Set</code> returned by <code>ConfigurationParameters.keySet()</code> for the configuration
 parameters supplied by the <code>Launcher</code> is now unmodifiable.</p>
 </li>
+<li>
+<p>The contract of <code>EngineExecutionListener.reportingEntryPublished(&#8230;&#8203;)</code> and
+<code>fileEntryPublished(&#8230;&#8203;)</code> has been clarified: test engines may only publish report and
+file entries for a test or container after its <code>executionStarted(&#8230;&#8203;)</code> and before its
+<code>executionFinished(&#8230;&#8203;)</code> event, and not for skipped tests or containers.
+<code>TestExecutionListener</code> implementations may rely on this.</p>
+</li>
 </ul>
 </div>
 <h5 id="release-notes:::v6.2.0-M2-junit-platform-new-features-and-improvements" class="discrete 2 0-M2-junit-platform-new-features-and-improvements">New Features and Improvements</h5>
@@ -29689,6 +29718,15 @@ parameters supplied by the <code>Launcher</code> is now unmodifiable.</p>
 <li>
 <p>Support all Kotlin inline value types in <code>@ParameterizedTest</code> and
 <code>@ParameterizedClass</code>.</p>
+</li>
+<li>
+<p>Report entries and files published via <code>TestReporter</code> or <code>ExtensionContext</code> before a
+container or test has started – for example, from a test class constructor or an
+<code>ExecutionCondition</code> – are now deferred and reported after it has been started rather
+than before. Consequently, such entries may now be reported later than entries
+published for an enclosing container in the meantime. If the container or test is
+skipped, they are discarded and a warning is logged instead. The same applies to
+entries and files published after the container or test has finished.</p>
 </li>
 </ul>
 </div>

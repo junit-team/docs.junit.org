@@ -553,6 +553,12 @@ once. Parent nodes <em>must</em> be reported as started before their children an
 after their children. If a node is reported as skipped, there <em>must not</em> be any events
 reported for its descendants.</p>
 </li>
+<li>
+<p>The <code>reportingEntryPublished</code> and <code>fileEntryPublished</code> methods of the
+<code>EngineExecutionListener</code> <em>must</em> only be called for a <code>TestDescriptor</code> after it has been
+reported as started and before it is reported as finished. They <em>must not</em> be called
+for a node that is reported as skipped.</p>
+</li>
 </ul>
 </div>
 </div>

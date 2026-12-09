@@ -375,7 +375,10 @@ the supplied <code>TestIdentifier</code></dd>
 <div class="block">Called when additional test reporting data has been published for
 the supplied <a href="TestIdentifier.html" title="class in org.junit.platform.launcher"><code>TestIdentifier</code></a>.
 
-<p>Can be called at any time during the execution of a test plan.</div>
+<p>Called after <a href="#executionStarted(org.junit.platform.launcher.TestIdentifier)"><code>executionStarted(TestIdentifier)</code></a> and before
+<a href="#executionFinished(org.junit.platform.launcher.TestIdentifier,org.junit.platform.engine.TestExecutionResult)"><code>executionFinished(TestIdentifier, TestExecutionResult)</code></a> has been called for the supplied
+<code>TestIdentifier</code>; never called for a test or container that has
+been <a href="#executionSkipped(org.junit.platform.launcher.TestIdentifier,java.lang.String)">skipped</a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>testIdentifier</code> - describes the test or container to which the entry pertains</dd>
@@ -395,7 +398,10 @@ the supplied <a href="TestIdentifier.html" title="class in org.junit.platform.la
 <div class="block">Called when a file or directory has been published for the supplied
 <a href="TestIdentifier.html" title="class in org.junit.platform.launcher"><code>TestIdentifier</code></a>.
 
-<p>Can be called at any time during the execution of a test plan.</div>
+<p>Called after <a href="#executionStarted(org.junit.platform.launcher.TestIdentifier)"><code>executionStarted(TestIdentifier)</code></a> and before
+<a href="#executionFinished(org.junit.platform.launcher.TestIdentifier,org.junit.platform.engine.TestExecutionResult)"><code>executionFinished(TestIdentifier, TestExecutionResult)</code></a> has been called for the supplied
+<code>TestIdentifier</code>; never called for a test or container that has
+been <a href="#executionSkipped(org.junit.platform.launcher.TestIdentifier,java.lang.String)">skipped</a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>testIdentifier</code> - describes the test or container to which the entry pertains</dd>

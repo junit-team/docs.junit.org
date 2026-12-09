@@ -84,6 +84,14 @@ loadScripts(document, 'script');</script>
  boolean&nbsp;reverseOrder,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="../TestWatcher.html" title="interface in org.junit.jupiter.api.extension">TestWatcher</a>&gt;&nbsp;callback)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>protected void</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">TestFactoryTestDescriptor.</span><code><a href="../../../../../../../org.junit.jupiter.engine/org/junit/jupiter/engine/descriptor/TestFactoryTestDescriptor.html#invokeTestWatchers(org.junit.jupiter.engine.execution.JupiterEngineExecutionContext,boolean,java.util.function.Consumer)" class="member-name-link">invokeTestWatchers</a><wbr>(<a href="../../../../../../../org.junit.jupiter.engine/org/junit/jupiter/engine/execution/JupiterEngineExecutionContext.html" title="class in org.junit.jupiter.engine.execution">JupiterEngineExecutionContext</a>&nbsp;context,
+ boolean&nbsp;reverseOrder,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="../TestWatcher.html" title="interface in org.junit.jupiter.api.extension">TestWatcher</a>&gt;&nbsp;callback)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Override as a no-op, since the <code>TestWatcher</code> API is not supported
+for <code>@TestFactory</code> containers.</div>
+</div>
 </div>
 </section>
 </li>
