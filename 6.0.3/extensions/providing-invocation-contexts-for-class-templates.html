@@ -508,7 +508,7 @@ pagefind-modal .pf-result-excerpt, pagefind-modal .pf-heading-excerpt {
   line-clamp: 3 !important;
 }
 </style>
-<script id="pagefind-ui-script" src="../../pagefind/pagefind-component-ui.js" data-component="JUnit" data-version="6.0.3" data-component-filter="Component" data-version-filter="Version" data-latest="latest"></script>
+<script id="pagefind-ui-script" src="../../pagefind/pagefind-component-ui.js" data-component="JUnit" data-version="6.0.3" data-component-filter="Component" data-version-filter="Version" data-latest="latest" data-shortcut=""></script>
 <script>
 ;(function () {
   var field = document.getElementById('search-field')
@@ -533,7 +533,9 @@ pagefind-modal .pf-result-excerpt, pagefind-modal .pf-heading-excerpt {
   var instance = window.PagefindComponents.getInstanceManager().getInstance()
   // The trigger would otherwise show the lowercase keyboard hint. The language is set via pagefind-config rather than
   // setLanguage because changing it once the modal is rendered nests its dialog in a new one that shows nothing.
-  field.querySelector('pagefind-modal-trigger').placeholder = instance.translate('placeholder')
+  var trigger = field.querySelector('pagefind-modal-trigger')
+  trigger.placeholder = instance.translate('placeholder')
+  if (script.dataset.shortcut) trigger.setAttribute('shortcut', script.dataset.shortcut)
   var versionFilter = script.dataset.versionFilter
   var latest = script.dataset.latest
   var current = {}
