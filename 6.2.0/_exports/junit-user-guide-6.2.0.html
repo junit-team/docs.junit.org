@@ -29728,6 +29728,11 @@ published for an enclosing container in the meantime. If the container or test i
 skipped, they are discarded and a warning is logged instead. The same applies to
 entries and files published after the container or test has finished.</p>
 </li>
+<li>
+<p><code>@CsvSource</code> and <code>@CsvFileSource</code> now preserve unquoted fields containing only
+whitespace instead of converting them to <code>null</code> when <code>ignoreLeadingAndTrailingWhitespace</code>
+is set to <code>false</code>.</p>
+</li>
 </ul>
 </div>
 <h5 id="release-notes:::v6.2.0-M2-junit-jupiter-deprecations-and-breaking-changes" class="discrete 2 0-M2-junit-jupiter-deprecations-and-breaking-changes">Deprecations and Breaking Changes</h5>
