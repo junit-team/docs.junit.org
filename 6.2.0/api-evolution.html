@@ -383,7 +383,7 @@ sometimes impossible.</p>
 </div>
 <div class="paragraph">
 <p>That&#8217;s why JUnit now uses a defined lifecycle for all publicly available interfaces,
-classes, and methods.</p>
+classes, constants, and methods.</p>
 </div>
 </div>
 </div>
@@ -392,7 +392,7 @@ classes, and methods.</p>
 <div class="sectionbody">
 <div class="paragraph">
 <p>Every published artifact has a version number <code>&lt;major&gt;.&lt;minor&gt;.&lt;patch&gt;</code>, and all publicly
-available interfaces, classes, and methods are annotated with <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/">@API</a> from the
+available interfaces, classes, constants, and methods are annotated with <a href="https://apiguardian-team.github.io/apiguardian/docs/current/api/">@API</a> from the
 <a href="https://github.com/apiguardian-team/apiguardian">@API Guardian</a> project. The annotation&#8217;s <code>status</code> attribute can be assigned one of the
 following values.</p>
 </div>
@@ -410,28 +410,29 @@ following values.</p>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>INTERNAL</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Must not be used by any code other than JUnit itself. Might be removed without prior notice.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DEPRECATED</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Should no longer be used; might disappear in the next minor release.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Must not be used by any code other than JUnit itself. Might be
+                     removed without prior notice.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>EXPERIMENTAL</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Intended for new, experimental features where we are looking for feedback.<br>
-                     Use this element with caution; it might be promoted to <code>MAINTAINED</code> or
-                     <code>STABLE</code> in the future, but might also be removed without prior notice, even in a patch.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Intended for new, experimental features where we are looking for
+                     feedback.<br>
+                     Use this element with caution; it might be promoted to <code>MAINTAINED</code>
+                     or <code>STABLE</code> in the future, but might also be removed without prior
+                     notice in the next minor release.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>MAINTAINED</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Intended for features that will not be changed in a backwards-
-                     incompatible way for <strong>at least</strong> the next minor release of the current
-                     major version. If scheduled for removal, it will be demoted to <code>DEPRECATED</code> first.</p></td>
+                     incompatible way for <strong>at least</strong> the next minor release of the
+                     current major version. It might be promoted to <code>STABLE</code> or scheduled
+                     for removal. If scheduled for removal, it will be deprecated first.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>STABLE</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Intended for features that will not be changed in a backwards-
-                     incompatible way in the current major version (<code>6.*</code>).</p></td>
+                     incompatible way in the current major version (<code>6.*</code>). If scheduled
+                     for removal, it will be deprecated first.</p></td>
 </tr>
 </tbody>
 </table>
@@ -440,6 +441,10 @@ following values.</p>
 public members of that type as well. A member is allowed to declare a different <code>status</code>
 value of lower stability.</p>
 </div>
+<div class="paragraph">
+<p>Additionally, each element may also be annotated with <code>@Deprecated</code> to signal that it is
+deprecated and will be removed in the future.</p>
+</div>
 </div>
 </div>
 <div class="sect1">
@@ -447,7 +452,8 @@ value of lower stability.</p>
 <div class="sectionbody">
 <div class="paragraph">
 <p>The following tables list which APIs are currently designated as <em>experimental</em> via
-<code>@API(status = EXPERIMENTAL)</code>. Caution should be taken when relying on such APIs.</p>
+<code>@API(status = EXPERIMENTAL)</code>. Caution should be taken when relying on such APIs. They
+may be removed in an upcoming minor release without prior notice.</p>
 </div>
 <div class="sect2">
 <h3 id="module-org-junit-jupiter-api"><a class="anchor" href="#module-org-junit-jupiter-api"></a>Module org.junit.jupiter.api</h3>
@@ -455,95 +461,52 @@ value of lower stability.</p>
 <h4 id="package-org-junit-jupiter-api"><a class="anchor" href="#package-org-junit-jupiter-api"></a>Package org.junit.jupiter.api</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AssertionFailureBuilder.&ZeroWidthSpace;retainStackTraceElements(int)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AssertionFailureBuilder.&ZeroWidthSpace;trimStacktrace(@Nullable Class&lt;?&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AssertionsKt.&ZeroWidthSpace;assertThrows(KClass&lt;T&gt;, Function0&lt;String&gt;, Function0&lt;Unit&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AssertionsKt.&ZeroWidthSpace;assertThrows(KClass&lt;T&gt;, Function0&lt;Unit&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AssertionsKt.&ZeroWidthSpace;assertThrows(KClass&lt;T&gt;, String, Function0&lt;Unit&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AssertionsKt.&ZeroWidthSpace;assertThrowsExactly(KClass&lt;T&gt;, Function0&lt;String&gt;, Function0&lt;Unit&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AssertionsKt.&ZeroWidthSpace;assertThrowsExactly(KClass&lt;T&gt;, Function0&lt;Unit&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AssertionsKt.&ZeroWidthSpace;assertThrowsExactly(KClass&lt;T&gt;, String, Function0&lt;Unit&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ClassOrderer.&ZeroWidthSpace;Default</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@ClassTemplate</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoveryContext.&ZeroWidthSpace;getStore(Namespace)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@DisplayNameGenerator.&ZeroWidthSpace;IndicativeSentences.&ZeroWidthSpace;SentenceFragment</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>DynamicContainer.&ZeroWidthSpace;Configuration</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DynamicContainer.&ZeroWidthSpace;dynamicContainer(Consumer&lt;? super Configuration&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DynamicContainer.&ZeroWidthSpace;getChildExecutionMode()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>DynamicNode.&ZeroWidthSpace;Configuration</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DynamicNode.&ZeroWidthSpace;getExecutionMode()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>DynamicTest.&ZeroWidthSpace;Configuration</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DynamicTest.&ZeroWidthSpace;dynamicTest(Consumer&lt;? super Configuration&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>MethodOrderer.&ZeroWidthSpace;Default</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -552,51 +515,47 @@ value of lower stability.</p>
 <h4 id="package-org-junit-jupiter-api-extension"><a class="anchor" href="#package-org-junit-jupiter-api-extension"></a>Package org.junit.jupiter.api.extension</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>AfterClassTemplateInvocationCallback</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>BeforeClassTemplateInvocationCallback</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ClassTemplateInvocationContext</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ClassTemplateInvocationContextProvider</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ExtensionContext.&ZeroWidthSpace;StoreScope</code> <em>(enum)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ExtensionContext.&ZeroWidthSpace;getStore(StoreScope, Namespace)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>TemplateInvocationValidationException</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TestTemplateInvocationContext.&ZeroWidthSpace;prepareInvocation(ExtensionContext)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TestTemplateInvocationContext.&ZeroWidthSpace;testSourceUri()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -605,23 +564,22 @@ value of lower stability.</p>
 <h4 id="package-org-junit-jupiter-api-io"><a class="anchor" href="#package-org-junit-jupiter-api-io"></a>Package org.junit.jupiter.api.io</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@TempDir(deletionStrategy=.&ZeroWidthSpace;.&ZeroWidthSpace;.&ZeroWidthSpace;)</code> <em>(annotation attribute)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>TempDirDeletionStrategy</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -630,43 +588,52 @@ value of lower stability.</p>
 <h4 id="package-org-junit-jupiter-api-util"><a class="anchor" href="#package-org-junit-jupiter-api-util"></a>Package org.junit.jupiter.api.util</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@ClearSystemProperty</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@ClearSystemProperty.&ZeroWidthSpace;ClearSystemProperties</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@ReadsSystemProperty</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@RestoreSystemProperties</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@SetSystemProperty</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@SetSystemProperty.&ZeroWidthSpace;SetSystemProperties</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@WritesSystemProperty</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -678,39 +645,57 @@ value of lower stability.</p>
 <h4 id="package-org-junit-jupiter-params"><a class="anchor" href="#package-org-junit-jupiter-params"></a>Package org.junit.jupiter.params</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@AfterParameterizedClassInvocation</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@BeforeParameterizedClassInvocation</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@Parameter</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ParameterInfo</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.14</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ParameterInfo.&ZeroWidthSpace;STORE_NAMESPACE</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ParameterInfo.&ZeroWidthSpace;STORE_NAMESPACE</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@ParameterizedClass</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@ParameterizedTest(quoteTextArguments=.&ZeroWidthSpace;.&ZeroWidthSpace;.&ZeroWidthSpace;)</code> <em>(annotation attribute)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@ParameterizedClass(quoteTextArguments=.&ZeroWidthSpace;.&ZeroWidthSpace;.&ZeroWidthSpace;)</code> <em>(annotation attribute)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -719,89 +704,22 @@ value of lower stability.</p>
 <h4 id="package-org-junit-jupiter-params-aggregator"><a class="anchor" href="#package-org-junit-jupiter-params-aggregator"></a>Package org.junit.jupiter.params.aggregator</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ArgumentsAggregator.&ZeroWidthSpace;aggregateArguments(ArgumentsAccessor, FieldContext)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>SimpleArgumentsAggregator</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="sect3">
-<h4 id="package-org-junit-jupiter-params-converter"><a class="anchor" href="#package-org-junit-jupiter-params-converter"></a>Package org.junit.jupiter.params.converter</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ArgumentConverter.&ZeroWidthSpace;convert(@Nullable Object, FieldContext)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="sect3">
-<h4 id="package-org-junit-jupiter-params-provider"><a class="anchor" href="#package-org-junit-jupiter-params-provider"></a>Package org.junit.jupiter.params.provider</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Arguments.&ZeroWidthSpace;argumentSetFrom(String, Iterable&lt;? extends @Nullable Object&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Arguments.&ZeroWidthSpace;argumentsFrom(Iterable&lt;? extends @Nullable Object&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Arguments.&ZeroWidthSpace;from(Iterable&lt;? extends @Nullable Object&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Arguments.&ZeroWidthSpace;toList()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@CsvFileSource(commentCharacter=.&ZeroWidthSpace;.&ZeroWidthSpace;.&ZeroWidthSpace;)</code> <em>(annotation attribute)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0.1</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@CsvSource(commentCharacter=.&ZeroWidthSpace;.&ZeroWidthSpace;.&ZeroWidthSpace;)</code> <em>(annotation attribute)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0.1</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@EmptySource(type=.&ZeroWidthSpace;.&ZeroWidthSpace;.&ZeroWidthSpace;)</code> <em>(annotation attribute)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -810,80 +728,37 @@ value of lower stability.</p>
 <h4 id="package-org-junit-jupiter-params-support"><a class="anchor" href="#package-org-junit-jupiter-params-support"></a>Package org.junit.jupiter.params.support</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>FieldContext</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="sect2">
-<h3 id="module-org-junit-platform-commons"><a class="anchor" href="#module-org-junit-platform-commons"></a>Module org.junit.platform.commons</h3>
-<div class="sect3">
-<h4 id="package-org-junit-platform-commons-function"><a class="anchor" href="#package-org-junit-platform-commons-function"></a>Package org.junit.platform.commons.function</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Try.&ZeroWidthSpace;getNonNull()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Try.&ZeroWidthSpace;getNonNullOrThrow(Function&lt;@Nullable Exception, E&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="sect3">
-<h4 id="package-org-junit-platform-commons-support"><a class="anchor" href="#package-org-junit-platform-commons-support"></a>Package org.junit.platform.commons.support</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ModifierSupport.&ZeroWidthSpace;isNotAbstract(Class&lt;?&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ParameterInfo</code> <em>(interface)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.14</code></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ModifierSupport.&ZeroWidthSpace;isNotAbstract(Member)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ParameterInfo.&ZeroWidthSpace;KEY</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.14</code></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ReflectionSupport.&ZeroWidthSpace;findAllClassesInModule(Module, Predicate&lt;Class&lt;?&gt;&gt;, Predicate&lt;String&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ResourceSupport.&ZeroWidthSpace;findAllResourcesInModule(Module, ResourceFilter)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ParameterInfo.&ZeroWidthSpace;NAMESPACE</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.14</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -895,23 +770,27 @@ value of lower stability.</p>
 <h4 id="package-org-junit-platform-configuration-api"><a class="anchor" href="#package-org-junit-platform-configuration-api"></a>Package org.junit.platform.configuration.api</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@ConfigurationParameter</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@ConfigurationParameterGroup</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -923,19 +802,22 @@ value of lower stability.</p>
 <h4 id="package-org-junit-platform-configuration-processor"><a class="anchor" href="#package-org-junit-platform-configuration-processor"></a>Package org.junit.platform.configuration.processor</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ConfigurationMetadataAnnotationProcessor</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -947,125 +829,27 @@ value of lower stability.</p>
 <h4 id="package-org-junit-platform-engine"><a class="anchor" href="#package-org-junit-platform-engine"></a>Package org.junit.platform.engine</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>CancellationToken</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoveryIssue</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EngineDiscoveryListener.&ZeroWidthSpace;issueEncountered(UniqueId, DiscoveryIssue)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EngineDiscoveryRequest.&ZeroWidthSpace;getSessionScopedStore()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ExecutionRequest.&ZeroWidthSpace;getCancellationToken()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ExecutionRequest.&ZeroWidthSpace;getStore()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TestDescriptor.&ZeroWidthSpace;Visitor.&ZeroWidthSpace;composite(Visitor[])</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>UniqueId.&ZeroWidthSpace;Segment.&ZeroWidthSpace;isEngine()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1.1</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="sect3">
-<h4 id="package-org-junit-platform-engine-discovery"><a class="anchor" href="#package-org-junit-platform-engine-discovery"></a>Package org.junit.platform.engine.discovery</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;selectClasses(Class&lt;?&gt;[])</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;selectClasses(List&lt;Class&lt;?&gt;&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;selectClassesByName(@Nullable ClassLoader, List&lt;String&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;selectClassesByName(@Nullable ClassLoader, String[])</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;selectClassesByName(List&lt;String&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;selectClassesByName(String[])</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;selectClasspathResources(List&lt;String&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;selectClasspathResources(String[])</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;selectModule(Module)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ModuleSelector.&ZeroWidthSpace;getModule()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="sect3">
-<h4 id="package-org-junit-platform-engine-support-descriptor"><a class="anchor" href="#package-org-junit-platform-engine-support-descriptor"></a>Package org.junit.platform.engine.support.descriptor</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FileSource.&ZeroWidthSpace;withPosition(@Nullable FilePosition)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -1074,60 +858,22 @@ value of lower stability.</p>
 <h4 id="package-org-junit-platform-engine-support-discovery"><a class="anchor" href="#package-org-junit-platform-engine-support-discovery"></a>Package org.junit.platform.engine.support.discovery</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoveryIssueReporter</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EngineDiscoveryRequestResolver.&ZeroWidthSpace;Builder.&ZeroWidthSpace;addClassContainerSelectorResolverWithContext(Function&lt;InitializationContext&lt;T&gt;, Predicate&lt;Class&lt;?&gt;&gt;&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EngineDiscoveryRequestResolver.&ZeroWidthSpace;InitializationContext.&ZeroWidthSpace;getIssueReporter()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EngineDiscoveryRequestResolver.&ZeroWidthSpace;resolve(EngineDiscoveryRequest, T, DiscoveryIssueReporter)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="sect3">
-<h4 id="package-org-junit-platform-engine-support-hierarchical"><a class="anchor" href="#package-org-junit-platform-engine-support-hierarchical"></a>Package org.junit.platform.engine.support.hierarchical</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>HierarchicalTestExecutorService.&ZeroWidthSpace;TestTask.&ZeroWidthSpace;getTestDescriptor()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Node.&ZeroWidthSpace;isGlobalReadLockRequired()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ResourceLock.&ZeroWidthSpace;tryAcquire()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -1136,27 +882,22 @@ value of lower stability.</p>
 <h4 id="package-org-junit-platform-engine-support-store"><a class="anchor" href="#package-org-junit-platform-engine-support-store"></a>Package org.junit.platform.engine.support.store</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Namespace</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NamespacedHierarchicalStore.&ZeroWidthSpace;CloseAction.&ZeroWidthSpace;closeAutoCloseables()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NamespacedHierarchicalStore.&ZeroWidthSpace;getParent()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -1168,23 +909,22 @@ value of lower stability.</p>
 <h4 id="package-org-junit-platform-launcher-core"><a class="anchor" href="#package-org-junit-platform-launcher-core"></a>Package org.junit.platform.launcher.core</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoveryIssueException</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LauncherDiscoveryRequestBuilder.&ZeroWidthSpace;forExecution()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -1196,19 +936,22 @@ value of lower stability.</p>
 <h4 id="package-org-junit-platform-suite-api"><a class="anchor" href="#package-org-junit-platform-suite-api"></a>Package org.junit.platform.suite.api</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@Disabled</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -1220,51 +963,22 @@ value of lower stability.</p>
 <h4 id="package-org-junit-platform-testkit-engine"><a class="anchor" href="#package-org-junit-platform-testkit-engine"></a>Package org.junit.platform.testkit.engine</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>EngineDiscoveryResults</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EngineTestKit.&ZeroWidthSpace;Builder.&ZeroWidthSpace;cancellationToken(CancellationToken)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EngineTestKit.&ZeroWidthSpace;Builder.&ZeroWidthSpace;discover()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EngineTestKit.&ZeroWidthSpace;discover(String, LauncherDiscoveryRequest)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EngineTestKit.&ZeroWidthSpace;discover(TestEngine, LauncherDiscoveryRequest)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EventConditions.&ZeroWidthSpace;legacyReportingName(String)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EventConditions.&ZeroWidthSpace;uniqueId(Condition&lt;? super UniqueId&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EventConditions.&ZeroWidthSpace;uniqueId(String)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EventConditions.&ZeroWidthSpace;uniqueId(UniqueId)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -1276,633 +990,22 @@ value of lower stability.</p>
 <h4 id="package-org-junit-start"><a class="anchor" href="#package-org-junit-start"></a>Package org.junit.start</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>JUnit</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="deprecated-apis"><a class="anchor" href="#deprecated-apis"></a>Deprecated APIs</h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p>The following tables list which APIs are currently designated as <em>deprecated</em> via
-<code>@API(status = DEPRECATED)</code>. You should avoid using deprecated APIs whenever possible,
-since such APIs will likely be removed in an upcoming release.</p>
-</div>
-<div class="sect2">
-<h3 id="module-org-junit-jupiter-api-2"><a class="anchor" href="#module-org-junit-jupiter-api-2"></a>Module org.junit.jupiter.api</h3>
-<div class="sect3">
-<h4 id="package-org-junit-jupiter-api-2"><a class="anchor" href="#package-org-junit-jupiter-api-2"></a>Package org.junit.jupiter.api</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DisplayNameGenerator.&ZeroWidthSpace;generateDisplayNameForMethod(Class&lt;?&gt;, Method)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.12</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DisplayNameGenerator.&ZeroWidthSpace;generateDisplayNameForNestedClass(Class&lt;?&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.12</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TestReporter.&ZeroWidthSpace;publishFile(Path, MediaType)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.14</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TestReporter.&ZeroWidthSpace;publishFile(String, MediaType, ThrowingConsumer&lt;Path&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.14</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="sect3">
-<h4 id="package-org-junit-jupiter-api-condition"><a class="anchor" href="#package-org-junit-jupiter-api-condition"></a>Package org.junit.jupiter.api.condition</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>JRE.&ZeroWidthSpace;currentVersion()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.12</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="sect3">
-<h4 id="package-org-junit-jupiter-api-extension-2"><a class="anchor" href="#package-org-junit-jupiter-api-extension-2"></a>Package org.junit.jupiter.api.extension</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ExtensionContext.&ZeroWidthSpace;Store.&ZeroWidthSpace;CloseableResource</code> <em>(interface)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ExtensionContext.&ZeroWidthSpace;Store.&ZeroWidthSpace;getOrComputeIfAbsent(Class&lt;V&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ExtensionContext.&ZeroWidthSpace;Store.&ZeroWidthSpace;getOrComputeIfAbsent(K, Function&lt;? super K, ? extends V&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ExtensionContext.&ZeroWidthSpace;Store.&ZeroWidthSpace;getOrComputeIfAbsent(K, Function&lt;? super K, ? extends V&gt;, Class&lt;V&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ExtensionContext.&ZeroWidthSpace;getStore(Namespace)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ExtensionContext.&ZeroWidthSpace;getStore(StoreScope, Namespace)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ExtensionContext.&ZeroWidthSpace;publishFile(String, MediaType, ThrowingConsumer&lt;Path&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.14</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MediaType</code> <em>(class)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.14</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="sect2">
-<h3 id="module-org-junit-jupiter-engine"><a class="anchor" href="#module-org-junit-jupiter-engine"></a>Module org.junit.jupiter.engine</h3>
-<div class="sect3">
-<h4 id="package-org-junit-jupiter-engine"><a class="anchor" href="#package-org-junit-jupiter-engine"></a>Package org.junit.jupiter.engine</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants</code> <em>(class)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="sect2">
-<h3 id="module-org-junit-jupiter-migrationsupport"><a class="anchor" href="#module-org-junit-jupiter-migrationsupport"></a>Module org.junit.jupiter.migrationsupport</h3>
-<div class="sect3">
-<h4 id="package-org-junit-jupiter-migrationsupport"><a class="anchor" href="#package-org-junit-jupiter-migrationsupport"></a>Package org.junit.jupiter.migrationsupport</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@EnableJUnit4MigrationSupport</code> <em>(annotation)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="sect3">
-<h4 id="package-org-junit-jupiter-migrationsupport-conditions"><a class="anchor" href="#package-org-junit-jupiter-migrationsupport-conditions"></a>Package org.junit.jupiter.migrationsupport.conditions</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>IgnoreCondition</code> <em>(class)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="sect3">
-<h4 id="package-org-junit-jupiter-migrationsupport-rules"><a class="anchor" href="#package-org-junit-jupiter-migrationsupport-rules"></a>Package org.junit.jupiter.migrationsupport.rules</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@EnableRuleMigrationSupport</code> <em>(annotation)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ExpectedExceptionSupport</code> <em>(class)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ExternalResourceSupport</code> <em>(class)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>VerifierSupport</code> <em>(class)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="sect2">
-<h3 id="module-org-junit-jupiter-params-2"><a class="anchor" href="#module-org-junit-jupiter-params-2"></a>Module org.junit.jupiter.params</h3>
-<div class="sect3">
-<h4 id="package-org-junit-jupiter-params-provider-2"><a class="anchor" href="#package-org-junit-jupiter-params-provider-2"></a>Package org.junit.jupiter.params.provider</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ArgumentsProvider.&ZeroWidthSpace;provideArguments(ExtensionContext)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="sect3">
-<h4 id="package-org-junit-jupiter-params-support-2"><a class="anchor" href="#package-org-junit-jupiter-params-support-2"></a>Package org.junit.jupiter.params.support</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ParameterInfo</code> <em>(interface)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.14</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="sect2">
-<h3 id="module-org-junit-platform-commons-2"><a class="anchor" href="#module-org-junit-platform-commons-2"></a>Module org.junit.platform.commons</h3>
-<div class="sect3">
-<h4 id="package-org-junit-platform-commons-support-2"><a class="anchor" href="#package-org-junit-platform-commons-support-2"></a>Package org.junit.platform.commons.support</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AnnotationSupport.&ZeroWidthSpace;findAnnotation(@Nullable Class&lt;?&gt;, Class&lt;A&gt;, SearchOption)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.12</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ReflectionSupport.&ZeroWidthSpace;findAllResourcesInClasspathRoot(URI, Predicate&lt;Resource&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ReflectionSupport.&ZeroWidthSpace;findAllResourcesInModule(String, Predicate&lt;Resource&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ReflectionSupport.&ZeroWidthSpace;findAllResourcesInPackage(String, Predicate&lt;Resource&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ReflectionSupport.&ZeroWidthSpace;streamAllResourcesInClasspathRoot(URI, Predicate&lt;Resource&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ReflectionSupport.&ZeroWidthSpace;streamAllResourcesInModule(String, Predicate&lt;Resource&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ReflectionSupport.&ZeroWidthSpace;streamAllResourcesInPackage(String, Predicate&lt;Resource&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ReflectionSupport.&ZeroWidthSpace;tryToGetResources(String)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ReflectionSupport.&ZeroWidthSpace;tryToGetResources(String, ClassLoader)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Resource</code> <em>(interface)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SearchOption</code> <em>(enum)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.12</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="sect3">
-<h4 id="package-org-junit-platform-commons-support-scanning"><a class="anchor" href="#package-org-junit-platform-commons-support-scanning"></a>Package org.junit.platform.commons.support.scanning</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ClasspathScanner.&ZeroWidthSpace;scanForResourcesInClasspathRoot(URI, Predicate&lt;Resource&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ClasspathScanner.&ZeroWidthSpace;scanForResourcesInPackage(String, Predicate&lt;Resource&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="sect2">
-<h3 id="module-org-junit-platform-engine-2"><a class="anchor" href="#module-org-junit-platform-engine-2"></a>Module org.junit.platform.engine</h3>
-<div class="sect3">
-<h4 id="package-org-junit-platform-engine-2"><a class="anchor" href="#package-org-junit-platform-engine-2"></a>Package org.junit.platform.engine</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EngineDiscoveryRequest.&ZeroWidthSpace;getOutputDirectoryProvider()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ExecutionRequest(TestDescriptor, EngineExecutionListener, ConfigurationParameters)</code> <em>(constructor)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.11</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ExecutionRequest.&ZeroWidthSpace;create(TestDescriptor, EngineExecutionListener, ConfigurationParameters)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.11</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ExecutionRequest.&ZeroWidthSpace;getOutputDirectoryProvider()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Filter.&ZeroWidthSpace;adaptFilter(Filter&lt;V&gt;, Function&lt;T, V&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="sect3">
-<h4 id="package-org-junit-platform-engine-discovery-2"><a class="anchor" href="#package-org-junit-platform-engine-discovery-2"></a>Package org.junit.platform.engine.discovery</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ClasspathResourceSelector.&ZeroWidthSpace;getClasspathResources()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;selectClasspathResource(Set&lt;Resource&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="sect3">
-<h4 id="package-org-junit-platform-engine-reporting"><a class="anchor" href="#package-org-junit-platform-engine-reporting"></a>Package org.junit.platform.engine.reporting</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OutputDirectoryProvider</code> <em>(interface)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="sect3">
-<h4 id="package-org-junit-platform-engine-support-discovery-2"><a class="anchor" href="#package-org-junit-platform-engine-support-discovery-2"></a>Package org.junit.platform.engine.support.discovery</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EngineDiscoveryRequestResolver.&ZeroWidthSpace;Builder.&ZeroWidthSpace;addResourceContainerSelectorResolver(Predicate&lt;Resource&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="sect3">
-<h4 id="package-org-junit-platform-engine-support-hierarchical-2"><a class="anchor" href="#package-org-junit-platform-engine-support-hierarchical-2"></a>Package org.junit.platform.engine.support.hierarchical</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ForkJoinPoolHierarchicalTestExecutorService(ConfigurationParameters)</code> <em>(constructor)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ForkJoinPoolHierarchicalTestExecutorService(ParallelExecutionConfiguration)</code> <em>(constructor)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="sect3">
-<h4 id="package-org-junit-platform-engine-support-store-2"><a class="anchor" href="#package-org-junit-platform-engine-support-store-2"></a>Package org.junit.platform.engine.support.store</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NamespacedHierarchicalStore.&ZeroWidthSpace;getOrComputeIfAbsent(N, K, Function&lt;? super K, ? extends V&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NamespacedHierarchicalStore.&ZeroWidthSpace;getOrComputeIfAbsent(N, K, Function&lt;? super K, ? extends V&gt;, Class&lt;V&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="sect2">
-<h3 id="module-org-junit-platform-launcher-2"><a class="anchor" href="#module-org-junit-platform-launcher-2"></a>Module org.junit.platform.launcher</h3>
-<div class="sect3">
-<h4 id="package-org-junit-platform-launcher"><a class="anchor" href="#package-org-junit-platform-launcher"></a>Package org.junit.platform.launcher</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TestPlan.&ZeroWidthSpace;getOutputDirectoryProvider()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TestPlan.&ZeroWidthSpace;getTestIdentifier(String)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.10</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="sect3">
-<h4 id="package-org-junit-platform-launcher-core-2"><a class="anchor" href="#package-org-junit-platform-launcher-core-2"></a>Package org.junit.platform.launcher.core</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LauncherDiscoveryRequestBuilder.&ZeroWidthSpace;outputDirectoryProvider(OutputDirectoryProvider)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="sect2">
-<h3 id="module-org-junit-platform-testkit-2"><a class="anchor" href="#module-org-junit-platform-testkit-2"></a>Module org.junit.platform.testkit</h3>
-<div class="sect3">
-<h4 id="package-org-junit-platform-testkit-engine-2"><a class="anchor" href="#package-org-junit-platform-testkit-engine-2"></a>Package org.junit.platform.testkit.engine</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EngineTestKit.&ZeroWidthSpace;Builder.&ZeroWidthSpace;outputDirectoryProvider(OutputDirectoryProvider)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Executions.&ZeroWidthSpace;started()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="sect2">
-<h3 id="module-org-junit-vintage-engine"><a class="anchor" href="#module-org-junit-vintage-engine"></a>Module org.junit.vintage.engine</h3>
-<div class="sect3">
-<h4 id="package-org-junit-vintage-engine"><a class="anchor" href="#package-org-junit-vintage-engine"></a>Package org.junit.vintage.engine</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants</code> <em>(class)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>VintageTestEngine</code> <em>(class)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -1916,237 +1019,126 @@ since such APIs will likely be removed in an upcoming release.</p>
 <div class="paragraph">
 <p>The following tables list which APIs are currently designated as <em>maintained</em> via
 <code>@API(status = MAINTAINED)</code>. You should avoid using maintained APIs if you need long-term
-compatibility.</p>
+compatibility. Additionally, APIs with a deprecated version are deprecated. You should
+avoid using deprecated APIs whenever possible, since such APIs will likely be removed in
+an upcoming minor release.</p>
 </div>
 <div class="sect2">
-<h3 id="module-org-junit-jupiter-api-3"><a class="anchor" href="#module-org-junit-jupiter-api-3"></a>Module org.junit.jupiter.api</h3>
+<h3 id="module-org-junit-jupiter-api-2"><a class="anchor" href="#module-org-junit-jupiter-api-2"></a>Module org.junit.jupiter.api</h3>
 <div class="sect3">
-<h4 id="package-org-junit-jupiter-api-3"><a class="anchor" href="#package-org-junit-jupiter-api-3"></a>Package org.junit.jupiter.api</h4>
+<h4 id="package-org-junit-jupiter-api-2"><a class="anchor" href="#package-org-junit-jupiter-api-2"></a>Package org.junit.jupiter.api</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AssertionsKt.&ZeroWidthSpace;assertInstanceOf(Object, Function0&lt;String&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AssertionsKt.&ZeroWidthSpace;assertInstanceOf(Object, String)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AssertionsKt.&ZeroWidthSpace;assertNotNull(Object)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AssertionsKt.&ZeroWidthSpace;assertNotNull(Object, Function0&lt;String&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AssertionsKt.&ZeroWidthSpace;assertNotNull(Object, String)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AssertionsKt.&ZeroWidthSpace;assertNull(Object)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AssertionsKt.&ZeroWidthSpace;assertNull(Object, Function0&lt;String&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AssertionsKt.&ZeroWidthSpace;assertNull(Object, String)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AssertionsKt.&ZeroWidthSpace;fail_nonNullableLambda(Function0&lt;String&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@AutoClose</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoveryContext</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DisplayNameGenerator.&ZeroWidthSpace;generateDisplayNameForMethod(List&lt;Class&lt;?&gt;&gt;, Class&lt;?&gt;, Method)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DisplayNameGenerator.&ZeroWidthSpace;generateDisplayNameForNestedClass(List&lt;Class&lt;?&gt;&gt;, Class&lt;?&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DynamicTest.&ZeroWidthSpace;stream(Iterator&lt;? extends T&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DynamicTest.&ZeroWidthSpace;stream(Stream&lt;? extends T&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>MediaType</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.14</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>NamedExecutable</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@RepeatedTest(failureThreshold=.&ZeroWidthSpace;.&ZeroWidthSpace;.&ZeroWidthSpace;)</code> <em>(annotation attribute)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RepetitionInfo.&ZeroWidthSpace;getFailureCount()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RepetitionInfo.&ZeroWidthSpace;getFailureThreshold()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TestReporter.&ZeroWidthSpace;publishDirectory(Path)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TestReporter.&ZeroWidthSpace;publishDirectory(String, ThrowingConsumer&lt;Path&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TestReporter.&ZeroWidthSpace;publishFile(Path, MediaType)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.14</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TestReporter.&ZeroWidthSpace;publishFile(String, MediaType, ThrowingConsumer&lt;Path&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.14</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="sect3">
-<h4 id="package-org-junit-jupiter-api-condition-2"><a class="anchor" href="#package-org-junit-jupiter-api-condition-2"></a>Package org.junit.jupiter.api.condition</h4>
+<h4 id="package-org-junit-jupiter-api-extension-2"><a class="anchor" href="#package-org-junit-jupiter-api-extension-2"></a>Package org.junit.jupiter.api.extension</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@DisabledForJreRange(maxVersion=.&ZeroWidthSpace;.&ZeroWidthSpace;.&ZeroWidthSpace;)</code> <em>(annotation attribute)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@DisabledForJreRange(minVersion=.&ZeroWidthSpace;.&ZeroWidthSpace;.&ZeroWidthSpace;)</code> <em>(annotation attribute)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@DisabledOnJre(versions=.&ZeroWidthSpace;.&ZeroWidthSpace;.&ZeroWidthSpace;)</code> <em>(annotation attribute)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@EnabledForJreRange(maxVersion=.&ZeroWidthSpace;.&ZeroWidthSpace;.&ZeroWidthSpace;)</code> <em>(annotation attribute)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@EnabledForJreRange(minVersion=.&ZeroWidthSpace;.&ZeroWidthSpace;.&ZeroWidthSpace;)</code> <em>(annotation attribute)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@EnabledOnJre(versions=.&ZeroWidthSpace;.&ZeroWidthSpace;.&ZeroWidthSpace;)</code> <em>(annotation attribute)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>JRE.&ZeroWidthSpace;currentVersionNumber()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>JRE.&ZeroWidthSpace;isCurrentVersion(int)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>JRE.&ZeroWidthSpace;version()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="sect3">
-<h4 id="package-org-junit-jupiter-api-extension-3"><a class="anchor" href="#package-org-junit-jupiter-api-extension-3"></a>Package org.junit.jupiter.api.extension</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>AnnotatedElementContext</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ExtensionContext.&ZeroWidthSpace;getEnclosingTestClasses()</code> <em>(method)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MediaType</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ExtensionContext.&ZeroWidthSpace;getStore(Namespace)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ExtensionContext.&ZeroWidthSpace;publishDirectory(String, ThrowingConsumer&lt;Path&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ExtensionContext.&ZeroWidthSpace;publishFile(String, MediaType, ThrowingConsumer&lt;Path&gt;)</code> <em>(method)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.14</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ExtensionContextException(@Nullable String, Throwable)</code> <em>(constructor)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ParameterContext.&ZeroWidthSpace;getAnnotatedElement()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>PreInterruptCallback</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PreInterruptCallback.&ZeroWidthSpace;THREAD_DUMP_ENABLED_DEFAULT</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PreInterruptCallback.&ZeroWidthSpace;THREAD_DUMP_ENABLED_PROPERTY_NAME</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PreInterruptCallback.&ZeroWidthSpace;beforeThreadInterrupt(PreInterruptContext, ExtensionContext)</code> <em>(method)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>PreInterruptContext</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PreInterruptContext.&ZeroWidthSpace;getThreadToInterrupt()</code> <em>(method)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>TestInstantiationAwareExtension</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>TestInstantiationAwareExtension.&ZeroWidthSpace;ExtensionContextScope</code> <em>(enum)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TestTemplateInvocationContextProvider.&ZeroWidthSpace;mayReturnZeroTestTemplateInvocationContexts(ExtensionContext)</code> <em>(method)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TestInstantiationAwareExtension.&ZeroWidthSpace;ExtensionContextScope.&ZeroWidthSpace;DEFAULT_SCOPE_DEFAULT</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TestInstantiationAwareExtension.&ZeroWidthSpace;getTestInstantiationExtensionContextScope(ExtensionContext)</code> <em>(method)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -2155,23 +1147,22 @@ compatibility.</p>
 <h4 id="package-org-junit-jupiter-api-io-2"><a class="anchor" href="#package-org-junit-jupiter-api-io-2"></a>Package org.junit.jupiter.api.io</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@TempDir(factory=.&ZeroWidthSpace;.&ZeroWidthSpace;.&ZeroWidthSpace;)</code> <em>(annotation attribute)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>TempDirFactory</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -2180,31 +1171,27 @@ compatibility.</p>
 <h4 id="package-org-junit-jupiter-api-parallel"><a class="anchor" href="#package-org-junit-jupiter-api-parallel"></a>Package org.junit.jupiter.api.parallel</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@ResourceLock(providers=.&ZeroWidthSpace;.&ZeroWidthSpace;.&ZeroWidthSpace;)</code> <em>(annotation attribute)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@ResourceLock(target=.&ZeroWidthSpace;.&ZeroWidthSpace;.&ZeroWidthSpace;)</code> <em>(annotation attribute)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ResourceLockTarget</code> <em>(enum)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ResourceLocksProvider</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -2213,219 +1200,222 @@ compatibility.</p>
 <h4 id="package-org-junit-jupiter-api-store"><a class="anchor" href="#package-org-junit-jupiter-api-store"></a>Package org.junit.jupiter.api.store</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Namespace</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Store</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 <div class="sect2">
-<h3 id="module-org-junit-jupiter-params-3"><a class="anchor" href="#module-org-junit-jupiter-params-3"></a>Module org.junit.jupiter.params</h3>
+<h3 id="module-org-junit-jupiter-params-2"><a class="anchor" href="#module-org-junit-jupiter-params-2"></a>Module org.junit.jupiter.params</h3>
 <div class="sect3">
 <h4 id="package-org-junit-jupiter-params-2"><a class="anchor" href="#package-org-junit-jupiter-params-2"></a>Package org.junit.jupiter.params</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ArgumentCountValidationMode</code> <em>(enum)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ParameterizedInvocationConstants</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@ParameterizedTest(allowZeroInvocations=.&ZeroWidthSpace;.&ZeroWidthSpace;.&ZeroWidthSpace;)</code> <em>(annotation attribute)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ParameterizedInvocationConstants.&ZeroWidthSpace;ARGUMENT_SET_NAME_OR_ARGUMENTS_WITH_NAMES_PLACEHOLDER</code> <em>(field)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@ParameterizedTest(argumentCountValidation=.&ZeroWidthSpace;.&ZeroWidthSpace;.&ZeroWidthSpace;)</code> <em>(annotation attribute)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ParameterizedInvocationConstants.&ZeroWidthSpace;ARGUMENT_SET_NAME_PLACEHOLDER</code> <em>(field)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="sect3">
-<h4 id="package-org-junit-jupiter-params-converter-2"><a class="anchor" href="#package-org-junit-jupiter-params-converter-2"></a>Package org.junit.jupiter.params.converter</h4>
+<h4 id="package-org-junit-jupiter-params-converter"><a class="anchor" href="#package-org-junit-jupiter-params-converter"></a>Package org.junit.jupiter.params.converter</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>AnnotationBasedArgumentConverter</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@JavaTimeConversionPattern(nullable=.&ZeroWidthSpace;.&ZeroWidthSpace;.&ZeroWidthSpace;)</code> <em>(annotation attribute)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="sect3">
-<h4 id="package-org-junit-jupiter-params-provider-3"><a class="anchor" href="#package-org-junit-jupiter-params-provider-3"></a>Package org.junit.jupiter.params.provider</h4>
+<h4 id="package-org-junit-jupiter-params-provider"><a class="anchor" href="#package-org-junit-jupiter-params-provider"></a>Package org.junit.jupiter.params.provider</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>AnnotationBasedArgumentsProvider</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Arguments.&ZeroWidthSpace;ArgumentSet</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Arguments.&ZeroWidthSpace;argumentSet(String, @Nullable Object[])</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ArgumentsProvider.&ZeroWidthSpace;provideArguments(ParameterDeclarations, ExtensionContext)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0.2</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@EnumSource(from=.&ZeroWidthSpace;.&ZeroWidthSpace;.&ZeroWidthSpace;)</code> <em>(annotation attribute)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@EnumSource(to=.&ZeroWidthSpace;.&ZeroWidthSpace;.&ZeroWidthSpace;)</code> <em>(annotation attribute)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@FieldSource</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@FieldSources</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="sect3">
-<h4 id="package-org-junit-jupiter-params-support-3"><a class="anchor" href="#package-org-junit-jupiter-params-support-3"></a>Package org.junit.jupiter.params.support</h4>
+<h4 id="package-org-junit-jupiter-params-support-2"><a class="anchor" href="#package-org-junit-jupiter-params-support-2"></a>Package org.junit.jupiter.params.support</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ParameterDeclaration</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0.2</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ParameterDeclarations</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0.2</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 <div class="sect2">
-<h3 id="module-org-junit-platform-commons-3"><a class="anchor" href="#module-org-junit-platform-commons-3"></a>Module org.junit.platform.commons</h3>
+<h3 id="module-org-junit-platform-commons"><a class="anchor" href="#module-org-junit-platform-commons"></a>Module org.junit.platform.commons</h3>
 <div class="sect3">
 <h4 id="package-org-junit-platform-commons-io"><a class="anchor" href="#package-org-junit-platform-commons-io"></a>Package org.junit.platform.commons.io</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Resource</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ResourceFilter</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="sect3">
-<h4 id="package-org-junit-platform-commons-support-3"><a class="anchor" href="#package-org-junit-platform-commons-support-3"></a>Package org.junit.platform.commons.support</h4>
+<h4 id="package-org-junit-platform-commons-support"><a class="anchor" href="#package-org-junit-platform-commons-support"></a>Package org.junit.platform.commons.support</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AnnotationSupport.&ZeroWidthSpace;findAnnotation(@Nullable Class&lt;?&gt;, Class&lt;A&gt;, List&lt;Class&lt;?&gt;&gt;)</code> <em>(method)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Resource</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ReflectionSupport.&ZeroWidthSpace;makeAccessible(Field)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ReflectionSupport.&ZeroWidthSpace;tryToLoadClass(String, ClassLoader)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ResourceSupport</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -2434,406 +1424,320 @@ compatibility.</p>
 <h4 id="package-org-junit-platform-commons-support-conversion"><a class="anchor" href="#package-org-junit-platform-commons-support-conversion"></a>Package org.junit.platform.commons.support.conversion</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ConversionException</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ConversionSupport</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="sect3">
-<h4 id="package-org-junit-platform-commons-support-scanning-2"><a class="anchor" href="#package-org-junit-platform-commons-support-scanning-2"></a>Package org.junit.platform.commons.support.scanning</h4>
+<h4 id="package-org-junit-platform-commons-support-scanning"><a class="anchor" href="#package-org-junit-platform-commons-support-scanning"></a>Package org.junit.platform.commons.support.scanning</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ClassFilter</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ClasspathScanner</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ClasspathScanner.&ZeroWidthSpace;scanForResourcesInClasspathRoot(URI, ResourceFilter)</code> <em>(method)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ClasspathScanner.&ZeroWidthSpace;scanForResourcesInPackage(String, ResourceFilter)</code> <em>(method)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 <div class="sect2">
-<h3 id="module-org-junit-platform-engine-3"><a class="anchor" href="#module-org-junit-platform-engine-3"></a>Module org.junit.platform.engine</h3>
+<h3 id="module-org-junit-platform-engine-2"><a class="anchor" href="#module-org-junit-platform-engine-2"></a>Module org.junit.platform.engine</h3>
 <div class="sect3">
-<h4 id="package-org-junit-platform-engine-3"><a class="anchor" href="#package-org-junit-platform-engine-3"></a>Package org.junit.platform.engine</h4>
+<h4 id="package-org-junit-platform-engine-2"><a class="anchor" href="#package-org-junit-platform-engine-2"></a>Package org.junit.platform.engine</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelector.&ZeroWidthSpace;toIdentifier()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectorIdentifier</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EngineDiscoveryRequest.&ZeroWidthSpace;getOutputDirectoryCreator()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EngineExecutionListener.&ZeroWidthSpace;fileEntryPublished(TestDescriptor, FileEntry)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ExecutionRequest.&ZeroWidthSpace;getOutputDirectoryCreator()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>OutputDirectoryCreator</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TestDescriptor.&ZeroWidthSpace;orderChildren(UnaryOperator&lt;List&lt;TestDescriptor&gt;&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="sect3">
-<h4 id="package-org-junit-platform-engine-discovery-3"><a class="anchor" href="#package-org-junit-platform-engine-discovery-3"></a>Package org.junit.platform.engine.discovery</h4>
+<h4 id="package-org-junit-platform-engine-discovery"><a class="anchor" href="#package-org-junit-platform-engine-discovery"></a>Package org.junit.platform.engine.discovery</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ClassSelector.&ZeroWidthSpace;getClassLoader()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ClasspathResourceSelector.&ZeroWidthSpace;getResources()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectorIdentifierParser</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;parse(DiscoverySelectorIdentifier)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;parse(String)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;parseAll(Collection&lt;DiscoverySelectorIdentifier&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;parseAll(String[])</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;selectClass(@Nullable ClassLoader, String)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;selectClasspathResourceByName(Set&lt;? extends Resource&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;selectIteration(DiscoverySelector, int[])</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;selectMethod(@Nullable ClassLoader, String)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;selectMethod(@Nullable ClassLoader, String, String)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;selectMethod(@Nullable ClassLoader, String, String, String)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;selectMethod(Class&lt;?&gt;, String, Class&lt;?&gt;[])</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;selectMethod(String, String, Class&lt;?&gt;[])</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;selectNestedClass(@Nullable ClassLoader, List&lt;String&gt;, String)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;selectNestedMethod(@Nullable ClassLoader, List&lt;String&gt;, String, String)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;selectNestedMethod(@Nullable ClassLoader, List&lt;String&gt;, String, String, String)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;selectNestedMethod(List&lt;Class&lt;?&gt;&gt;, Class&lt;?&gt;, String, Class&lt;?&gt;[])</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DiscoverySelectors.&ZeroWidthSpace;selectNestedMethod(List&lt;String&gt;, String, String, Class&lt;?&gt;[])</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>IterationSelector</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MethodSelector.&ZeroWidthSpace;getClassLoader()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MethodSelector.&ZeroWidthSpace;getParameterTypes()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NestedClassSelector.&ZeroWidthSpace;getClassLoader()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NestedMethodSelector.&ZeroWidthSpace;getClassLoader()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NestedMethodSelector.&ZeroWidthSpace;getParameterTypes()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="sect3">
-<h4 id="package-org-junit-platform-engine-reporting-2"><a class="anchor" href="#package-org-junit-platform-engine-reporting-2"></a>Package org.junit.platform.engine.reporting</h4>
+<h4 id="package-org-junit-platform-engine-reporting"><a class="anchor" href="#package-org-junit-platform-engine-reporting"></a>Package org.junit.platform.engine.reporting</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>FileEntry</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
-</tbody>
-</table>
-</div>
-<div class="sect3">
-<h4 id="package-org-junit-platform-engine-support-discovery-3"><a class="anchor" href="#package-org-junit-platform-engine-support-discovery-3"></a>Package org.junit.platform.engine.support.discovery</h4>
-<table class="tableblock frame-none grid-rows stripes-odd stretch">
-<colgroup>
-<col style="width: 99%;">
-<col style="width: 1%;">
-</colgroup>
-<thead>
 <tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Since</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EngineDiscoveryRequestResolver.&ZeroWidthSpace;Builder.&ZeroWidthSpace;addResourceContainerSelectorResolver(ResourceFilter)</code> <em>(method)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OutputDirectoryProvider</code> <em>(interface)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
 </tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EngineDiscoveryRequestResolver.&ZeroWidthSpace;InitializationContext.&ZeroWidthSpace;getPackageFilter()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SelectorResolver.&ZeroWidthSpace;resolve(IterationSelector, Context)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
 </tbody>
 </table>
 </div>
 <div class="sect3">
-<h4 id="package-org-junit-platform-engine-support-hierarchical-3"><a class="anchor" href="#package-org-junit-platform-engine-support-hierarchical-3"></a>Package org.junit.platform.engine.support.hierarchical</h4>
+<h4 id="package-org-junit-platform-engine-support-hierarchical"><a class="anchor" href="#package-org-junit-platform-engine-support-hierarchical"></a>Package org.junit.platform.engine.support.hierarchical</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ForkJoinPoolHierarchicalTestExecutorService</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.10</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ParallelHierarchicalTestExecutorServiceFactory</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ParallelHierarchicalTestExecutorServiceFactory.&ZeroWidthSpace;ParallelExecutorServiceType</code> <em>(enum)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ParallelHierarchicalTestExecutorServiceFactory.&ZeroWidthSpace;ParallelExecutorServiceType.&ZeroWidthSpace;WORKER_THREAD_POOL</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ParallelHierarchicalTestExecutorServiceFactory.&ZeroWidthSpace;ParallelExecutorServiceType.&ZeroWidthSpace;WORKER_THREAD_POOL</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ParallelHierarchicalTestExecutorServiceFactory.&ZeroWidthSpace;EXECUTOR_SERVICE_DEFAULT</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>WorkerThreadPoolHierarchicalTestExecutorService</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="sect3">
-<h4 id="package-org-junit-platform-engine-support-store-3"><a class="anchor" href="#package-org-junit-platform-engine-support-store-3"></a>Package org.junit.platform.engine.support.store</h4>
+<h4 id="package-org-junit-platform-engine-support-store-2"><a class="anchor" href="#package-org-junit-platform-engine-support-store-2"></a>Package org.junit.platform.engine.support.store</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>NamespacedHierarchicalStore</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NamespacedHierarchicalStore.&ZeroWidthSpace;computeIfAbsent(N, K, Function&lt;? super K, ? extends V&gt;)</code> <em>(method)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NamespacedHierarchicalStore.&ZeroWidthSpace;computeIfAbsent(N, K, Function&lt;? super K, ? extends V&gt;, Class&lt;V&gt;)</code> <em>(method)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NamespacedHierarchicalStore.&ZeroWidthSpace;isClosed()</code> <em>(method)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>NamespacedHierarchicalStoreException</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 <div class="sect2">
-<h3 id="module-org-junit-platform-launcher-3"><a class="anchor" href="#module-org-junit-platform-launcher-3"></a>Module org.junit.platform.launcher</h3>
+<h3 id="module-org-junit-platform-launcher-2"><a class="anchor" href="#module-org-junit-platform-launcher-2"></a>Module org.junit.platform.launcher</h3>
 <div class="sect3">
-<h4 id="package-org-junit-platform-launcher-2"><a class="anchor" href="#package-org-junit-platform-launcher-2"></a>Package org.junit.platform.launcher</h4>
+<h4 id="package-org-junit-platform-launcher"><a class="anchor" href="#package-org-junit-platform-launcher"></a>Package org.junit.platform.launcher</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Launcher.&ZeroWidthSpace;execute(LauncherExecutionRequest)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>LauncherExecutionRequest</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>LauncherInterceptor</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LauncherSession.&ZeroWidthSpace;getStore()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>MethodFilter</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TestExecutionListener.&ZeroWidthSpace;fileEntryPublished(TestIdentifier, FileEntry)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>TestPlan.&ZeroWidthSpace;Visitor</code> <em>(interface)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TestPlan.&ZeroWidthSpace;accept(Visitor)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TestPlan.&ZeroWidthSpace;getOutputDirectoryCreator()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="sect3">
-<h4 id="package-org-junit-platform-launcher-core-3"><a class="anchor" href="#package-org-junit-platform-launcher-core-3"></a>Package org.junit.platform.launcher.core</h4>
+<h4 id="package-org-junit-platform-launcher-core-2"><a class="anchor" href="#package-org-junit-platform-launcher-core-2"></a>Package org.junit.platform.launcher.core</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LauncherDiscoveryRequestBuilder.&ZeroWidthSpace;outputDirectoryCreator(OutputDirectoryCreator)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>LauncherExecutionRequestBuilder</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -2845,19 +1749,22 @@ compatibility.</p>
 <h4 id="package-org-junit-platform-reporting-open-xml"><a class="anchor" href="#package-org-junit-platform-reporting-open-xml"></a>Package org.junit.platform.reporting.open.xml</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>OpenTestReportGeneratingListener</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -2869,111 +1776,441 @@ compatibility.</p>
 <h4 id="package-org-junit-platform-suite-api-2"><a class="anchor" href="#package-org-junit-platform-suite-api-2"></a>Package org.junit.platform.suite.api</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@AfterSuite</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@BeforeSuite</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@ConfigurationParametersResource</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@ConfigurationParametersResources</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@Select</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@SelectClasses(names=.&ZeroWidthSpace;.&ZeroWidthSpace;.&ZeroWidthSpace;)</code> <em>(annotation attribute)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@SelectMethod</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@SelectMethods</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@Selects</code> <em>(annotation)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 <div class="sect2">
-<h3 id="module-org-junit-platform-testkit-3"><a class="anchor" href="#module-org-junit-platform-testkit-3"></a>Module org.junit.platform.testkit</h3>
+<h3 id="module-org-junit-platform-testkit-2"><a class="anchor" href="#module-org-junit-platform-testkit-2"></a>Module org.junit.platform.testkit</h3>
 <div class="sect3">
-<h4 id="package-org-junit-platform-testkit-engine-3"><a class="anchor" href="#package-org-junit-platform-testkit-engine-3"></a>Package org.junit.platform.testkit.engine</h4>
+<h4 id="package-org-junit-platform-testkit-engine-2"><a class="anchor" href="#package-org-junit-platform-testkit-engine-2"></a>Package org.junit.platform.testkit.engine</h4>
 <table class="tableblock frame-none grid-rows stripes-odd stretch">
 <colgroup>
-<col style="width: 99%;">
+<col style="width: 98%;">
+<col style="width: 1%;">
 <col style="width: 1%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Name</th>
 <th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EngineTestKit.&ZeroWidthSpace;Builder.&ZeroWidthSpace;outputDirectoryCreator(OutputDirectoryCreator)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.14</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EngineTestKit.&ZeroWidthSpace;Builder.&ZeroWidthSpace;selectors(List&lt;? extends DiscoverySelector&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Event.&ZeroWidthSpace;fileEntryPublished(TestDescriptor, FileEntry)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EventConditions.&ZeroWidthSpace;fileEntry(Predicate&lt;FileEntry&gt;)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EventStatistics.&ZeroWidthSpace;fileEntryPublished(long)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Events.&ZeroWidthSpace;fileEntryPublished()</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Execution</code> <em>(class)</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.2</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ExecutionRecorder.&ZeroWidthSpace;fileEntryPublished(TestDescriptor, FileEntry)</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TestExecutionResultConditions.&ZeroWidthSpace;rootCause(Condition&lt;Throwable&gt;[])</code> <em>(method)</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.13.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-</code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="deprecated-apis"><a class="anchor" href="#deprecated-apis"></a>Deprecated Stable APIs</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The following tables list which <em>stable</em> APIs are currently designated as <em>deprecated</em> via
+<code>@Deprecated</code>. You should avoid using deprecated APIs whenever possible, since such APIs
+will likely be removed in an upcoming major release.</p>
+</div>
+<div class="sect2">
+<h3 id="module-org-junit-jupiter-api-3"><a class="anchor" href="#module-org-junit-jupiter-api-3"></a>Module org.junit.jupiter.api</h3>
+<div class="sect3">
+<h4 id="package-org-junit-jupiter-api-extension-3"><a class="anchor" href="#package-org-junit-jupiter-api-extension-3"></a>Package org.junit.jupiter.api.extension</h4>
+<table class="tableblock frame-none grid-rows stripes-odd stretch">
+<colgroup>
+<col style="width: 98%;">
+<col style="width: 1%;">
+<col style="width: 1%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ExtensionContext.&ZeroWidthSpace;Store.&ZeroWidthSpace;CloseableResource</code> <em>(interface)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.5</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.13</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="module-org-junit-jupiter-engine"><a class="anchor" href="#module-org-junit-jupiter-engine"></a>Module org.junit.jupiter.engine</h3>
+<div class="sect3">
+<h4 id="package-org-junit-jupiter-engine"><a class="anchor" href="#package-org-junit-jupiter-engine"></a>Package org.junit.jupiter.engine</h4>
+<table class="tableblock frame-none grid-rows stripes-odd stretch">
+<colgroup>
+<col style="width: 98%;">
+<col style="width: 1%;">
+<col style="width: 1%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants</code> <em>(class)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;DEACTIVATE_ALL_CONDITIONS_PATTERN</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;DEACTIVATE_CONDITIONS_PATTERN_PROPERTY_NAME</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;DEFAULT_AFTER_ALL_METHOD_TIMEOUT_PROPERTY_NAME</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.10</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;DEFAULT_AFTER_EACH_METHOD_TIMEOUT_PROPERTY_NAME</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.10</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;DEFAULT_BEFORE_ALL_METHOD_TIMEOUT_PROPERTY_NAME</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.10</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;DEFAULT_BEFORE_EACH_METHOD_TIMEOUT_PROPERTY_NAME</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.10</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;DEFAULT_CLASSES_EXECUTION_MODE_PROPERTY_NAME</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.10</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;DEFAULT_DISPLAY_NAME_GENERATOR_PROPERTY_NAME</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;DEFAULT_LIFECYCLE_METHOD_TIMEOUT_PROPERTY_NAME</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.10</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;DEFAULT_PARALLEL_EXECUTION_MODE</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.10</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;DEFAULT_TESTABLE_METHOD_TIMEOUT_PROPERTY_NAME</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.10</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;DEFAULT_TEST_CLASS_ORDER_PROPERTY_NAME</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.9</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;DEFAULT_TEST_FACTORY_METHOD_TIMEOUT_PROPERTY_NAME</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.10</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;DEFAULT_TEST_INSTANCE_LIFECYCLE_PROPERTY_NAME</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;DEFAULT_TEST_METHOD_ORDER_PROPERTY_NAME</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.9</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;DEFAULT_TEST_METHOD_TIMEOUT_PROPERTY_NAME</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.10</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;DEFAULT_TEST_TEMPLATE_METHOD_TIMEOUT_PROPERTY_NAME</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.10</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;DEFAULT_TIMEOUT_PROPERTY_NAME</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.10</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;EXTENSIONS_AUTODETECTION_ENABLED_PROPERTY_NAME</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;EXTENSIONS_AUTODETECTION_EXCLUDE_PROPERTY_NAME</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;EXTENSIONS_AUTODETECTION_INCLUDE_PROPERTY_NAME</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;PARALLEL_CONFIG_CUSTOM_CLASS_PROPERTY_NAME</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.10</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;PARALLEL_CONFIG_DYNAMIC_FACTOR_PROPERTY_NAME</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.10</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;PARALLEL_CONFIG_FIXED_PARALLELISM_PROPERTY_NAME</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.10</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;PARALLEL_CONFIG_STRATEGY_PROPERTY_NAME</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.10</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;PARALLEL_EXECUTION_ENABLED_PROPERTY_NAME</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.10</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants.&ZeroWidthSpace;TIMEOUT_MODE_PROPERTY_NAME</code> <em>(field)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.10</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.1</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="module-org-junit-jupiter-migrationsupport"><a class="anchor" href="#module-org-junit-jupiter-migrationsupport"></a>Module org.junit.jupiter.migrationsupport</h3>
+<div class="sect3">
+<h4 id="package-org-junit-jupiter-migrationsupport"><a class="anchor" href="#package-org-junit-jupiter-migrationsupport"></a>Package org.junit.jupiter.migrationsupport</h4>
+<table class="tableblock frame-none grid-rows stripes-odd stretch">
+<colgroup>
+<col style="width: 98%;">
+<col style="width: 1%;">
+<col style="width: 1%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@EnableJUnit4MigrationSupport</code> <em>(annotation)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.7</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="package-org-junit-jupiter-migrationsupport-conditions"><a class="anchor" href="#package-org-junit-jupiter-migrationsupport-conditions"></a>Package org.junit.jupiter.migrationsupport.conditions</h4>
+<table class="tableblock frame-none grid-rows stripes-odd stretch">
+<colgroup>
+<col style="width: 98%;">
+<col style="width: 1%;">
+<col style="width: 1%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>IgnoreCondition</code> <em>(class)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.7</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="package-org-junit-jupiter-migrationsupport-rules"><a class="anchor" href="#package-org-junit-jupiter-migrationsupport-rules"></a>Package org.junit.jupiter.migrationsupport.rules</h4>
+<table class="tableblock frame-none grid-rows stripes-odd stretch">
+<colgroup>
+<col style="width: 98%;">
+<col style="width: 1%;">
+<col style="width: 1%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>@EnableRuleMigrationSupport</code> <em>(annotation)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.7</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ExpectedExceptionSupport</code> <em>(class)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.7</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ExternalResourceSupport</code> <em>(class)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.7</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>VerifierSupport</code> <em>(class)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.7</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="module-org-junit-platform-commons-2"><a class="anchor" href="#module-org-junit-platform-commons-2"></a>Module org.junit.platform.commons</h3>
+<div class="sect3">
+<h4 id="package-org-junit-platform-commons-support-2"><a class="anchor" href="#package-org-junit-platform-commons-support-2"></a>Package org.junit.platform.commons.support</h4>
+<table class="tableblock frame-none grid-rows stripes-odd stretch">
+<colgroup>
+<col style="width: 98%;">
+<col style="width: 1%;">
+<col style="width: 1%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SearchOption</code> <em>(enum)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.10</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1.12</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="module-org-junit-vintage-engine"><a class="anchor" href="#module-org-junit-vintage-engine"></a>Module org.junit.vintage.engine</h3>
+<div class="sect3">
+<h4 id="package-org-junit-vintage-engine"><a class="anchor" href="#package-org-junit-vintage-engine"></a>Package org.junit.vintage.engine</h4>
+<table class="tableblock frame-none grid-rows stripes-odd stretch">
+<colgroup>
+<col style="width: 98%;">
+<col style="width: 1%;">
+<col style="width: 1%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Since</th>
+<th class="tableblock halign-left valign-top">Deprecated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Constants</code> <em>(class)</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5.12</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6.0</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="semantic-versioning"><a class="anchor" href="#semantic-versioning"></a>Semantic Versioning</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Since version 6.2, JUnit uses <a href="https://semver.org/">Semantic Versioning 2.0.0</a> in addition to the lifecycles defined
+above. For the purposes of Semantic Versioning the public API is defined as all publicly
+available <code>STABLE</code> interfaces, classes, constants, and methods.</p>
 </div>
 </div>
 </div>
